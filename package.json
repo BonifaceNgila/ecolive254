@@ -1,0 +1,24 @@
+{
+  "name": "ecolive254-website",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "EcoLive 254 website (React) with a Node.js + MySQL CMS",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "postinstall": "node scripts/ensure-deps.js server frontend:dev",
+    "setup": "npm install",
+    "prebuild": "node scripts/ensure-deps.js frontend:dev",
+    "build": "npm run build --prefix frontend",
+    "predev": "node scripts/ensure-deps.js server frontend:dev",
+    "dev": "node scripts/dev.js",
+    "prestart": "node scripts/ensure-deps.js server",
+    "start": "npm start --prefix server",
+    "migrate": "npm run migrate --prefix server",
+    "import-sqlite": "npm run import-sqlite --prefix server --",
+    "export-data": "npm run export-data --prefix server --",
+    "package": "node scripts/package.js"
+  }
+}

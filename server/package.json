@@ -1,0 +1,25 @@
+{
+  "name": "ecolive254-server",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "EcoLive 254 website server and CMS API (Express + MySQL)",
+  "main": "app.cjs",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node app.cjs",
+    "dev": "node --watch src/index.js",
+    "migrate": "node src/migrate.js",
+    "migrate:status": "node src/migrate.js --status",
+    "import-sqlite": "node --disable-warning=ExperimentalWarning scripts/import-sqlite.js",
+    "export-data": "node scripts/export-data.js",
+    "import-photos": "node scripts/import-photos.js"
+  },
+  "dependencies": {
+    "express": "4.22.3",
+    "multer": "2.5.0",
+    "mysql2": "3.24.6"
+  }
+}

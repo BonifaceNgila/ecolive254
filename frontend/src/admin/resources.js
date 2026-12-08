@@ -1,0 +1,105 @@
+// Describes each content type the CMS manages: list columns and form fields.
+// Field types: text, textarea, rich, image, embed, icon, number, toggle, select, date
+// side: 'publish' puts a field in the form's Publishing box, side: true in the sidebar below it.
+// path: where items appear on the website (for "View on website"); preview: 'program' | 'post' card preview.
+import { POST_CATEGORIES } from '../lib/format'
+
+export const RESOURCES = {
+  posts: {
+    title: 'Stories & News',
+    singular: 'post',
+    path: '/stories',
+    preview: 'post',
+    hint: 'News articles, impact stories and events shown on the Stories & News page.',
+    columns: ['image', 'title', 'category', 'published_at', 'published'],
+    defaults: { category: 'news', published: 1 },
+    fields: [
+      { name: 'title', label: 'Title', type: 'text', required: true },
+      { name: 'category', label: 'Category', type: 'select', options: POST_CATEGORIES, side: 'publish' },
+      { name: 'excerpt', label: 'Short summary', type: 'textarea', hint: 'One or two sentences shown on cards.' },
+      { name: 'image', label: 'Cover image', type: 'image', side: true },
+      { name: 'media_url', label: 'Featured video or social media post', type: 'embed', hint: 'Optional. Paste a public YouTube, TikTok, Instagram, Facebook, X or other link. It plays at the top of the story, and the story card gets a play badge.' },
+      { name: 'body', label: 'Content', type: 'rich' },
+      { name: 'author', label: 'Author', type: 'text', side: 'publish' },
+      { name: 'published_at', label: 'Publish date', type: 'date', side: 'publish' },
+      { name: 'published', label: 'Published (visible on website)', type: 'toggle', side: 'publish' },
+    ],
+  },
+  programs: {
+    title: 'Programs',
+    singular: 'program',
+    path: '/programs',
+    preview: 'program',
+    hint: 'The programs listed on the homepage and Programs page.',
+    columns: ['icon', 'title', 'sort_order', 'published'],
+    defaults: { icon: 'Heart', published: 1, sort_order: 0 },
+    fields: [
+      { name: 'title', label: 'Program name', type: 'text', required: true },
+      { name: 'summary', label: 'Short summary', type: 'textarea', hint: 'One or two sentences shown on the program card.' },
+      { name: 'body', label: 'Full description', type: 'rich' },
+      { name: 'published', label: 'Visible on website', type: 'toggle', side: 'publish' },
+      { name: 'sort_order', label: 'Display order', type: 'number', hint: 'Lower numbers appear first.', side: 'publish' },
+      { name: 'icon', label: 'Icon', type: 'icon', side: true },
+      { name: 'image', label: 'Banner image', type: 'image', side: true },
+    ],
+  },
+  team: {
+    title: 'Team',
+    singular: 'team member',
+    hint: 'People shown in the "Meet our team" section of the About page. Link a card to a CMS account to make that user part of the Team (admins can also do this from Users).',
+    columns: ['photo', 'name', 'role', 'user_name', 'sort_order', 'published'],
+    defaults: { published: 1, sort_order: 0 },
+    fields: [
+      { name: 'name', label: 'Full name', type: 'text', required: true },
+      { name: 'role', label: 'Role / title', type: 'text' },
+      { name: 'photo', label: 'Photo', type: 'image', hint: 'Square photos look best.' },
+      { name: 'bio', label: 'Short bio', type: 'textarea' },
+      { name: 'user_id', label: 'Linked CMS account', type: 'user', hint: 'Optional. Links this card to someone who signs in to the CMS, so they appear as a Team member under Users.' },
+      { name: 'sort_order', label: 'Display order', type: 'number' },
+      { name: 'published', label: 'Visible on website', type: 'toggle' },
+    ],
+  },
+  gallery: {
+    title: 'Gallery',
+    singular: 'photo',
+    hint: 'Photos for the Gallery page. The first 8 also appear on the homepage.',
+    columns: ['image', 'title', 'album', 'published'],
+    defaults: { album: 'General', published: 1, sort_order: 0 },
+    fields: [
+      { name: 'image', label: 'Photo', type: 'image', required: true },
+      { name: 'title', label: 'Caption', type: 'text' },
+      { name: 'album', label: 'Album', type: 'text', hint: 'e.g. Mangrove Planting 2026, Beach Clean-ups' },
+      { name: 'sort_order', label: 'Display order', type: 'number' },
+      { name: 'published', label: 'Visible on website', type: 'toggle' },
+    ],
+  },
+  testimonials: {
+    title: 'Testimonials',
+    singular: 'testimonial',
+    hint: 'Quotes shown in the "Stories of change" section on the homepage.',
+    columns: ['photo', 'name', 'quote', 'published'],
+    defaults: { published: 1, sort_order: 0 },
+    fields: [
+      { name: 'name', label: 'Name', type: 'text', required: true },
+      { name: 'role', label: 'Description', type: 'text', hint: 'e.g. Beneficiary, Likoni' },
+      { name: 'quote', label: 'Quote', type: 'textarea', required: true },
+      { name: 'photo', label: 'Photo (optional)', type: 'image' },
+      { name: 'sort_order', label: 'Display order', type: 'number' },
+      { name: 'published', label: 'Visible on website', type: 'toggle' },
+    ],
+  },
+  partners: {
+    title: 'Partners',
+    singular: 'partner',
+    hint: 'Partner and supporter logos shown at the bottom of the homepage.',
+    columns: ['logo', 'name', 'url', 'published'],
+    defaults: { published: 1, sort_order: 0 },
+    fields: [
+      { name: 'name', label: 'Name', type: 'text', required: true },
+      { name: 'logo', label: 'Logo', type: 'image' },
+      { name: 'url', label: 'Website link', type: 'text' },
+      { name: 'sort_order', label: 'Display order', type: 'number' },
+      { name: 'published', label: 'Visible on website', type: 'toggle' },
+    ],
+  },
+}

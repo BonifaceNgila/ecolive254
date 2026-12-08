@@ -1,0 +1,16 @@
+node_modules/
+frontend/dist/
+server/data/
+server/uploads/
+.env
+deploy/
+# Data exports contain user password hashes and private messages
+*.sql
+# Production secrets
+.env.*
+!.env.example
+server/export/
+
+# Social media exports (photos of people; import them with npm run import-photos)
+instagram-photos/*
+!instagram-photos/README.md
