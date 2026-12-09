@@ -20,7 +20,7 @@ export function Stories() {
   const [lead, ...others] = page === 1 && !category ? items : [null, ...items]
   return (
     <>
-      <PageHero eyebrow="Journal" title="Notes from the field." text="News, events and stories from our conservation work across Kwale County." />
+      <PageHero eyebrow="Journal" title="Notes from the field." text="News, events and stories from our conservation work across Kenya." />
       <section className="pb-24">
         <div className="container-x">
           <div className="mb-12 flex flex-wrap gap-2">

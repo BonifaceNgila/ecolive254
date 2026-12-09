@@ -57,7 +57,7 @@ export default function Home() {
           <aside className="fade-up hidden justify-self-end lg:block" style={{ '--d': '650ms' }} aria-label="Field note">
             <div className="leaf-r w-80 bg-paper/95 p-6 shadow-2xl backdrop-blur">
               <p className="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-[0.24em] text-coast-600">
-                Field note <span className="flex items-center gap-1 font-semibold normal-case tracking-normal text-ink-500"><MapPin className="h-3.5 w-3.5" aria-hidden="true" />{(site.address || 'Kwale, Kenya').split(',').slice(0, 2).join(',')}</span>
+                Field note <span className="flex items-center gap-1 font-semibold normal-case tracking-normal text-ink-500"><MapPin className="h-3.5 w-3.5" aria-hidden="true" />{(site.address || 'Kenya').split(',').slice(0, 2).join(',')}</span>
               </p>
               {stats[0] && (
                 <p className="mt-4 font-display text-6xl font-semibold leading-none text-forest-800"><CountUp value={stats[0].value} /></p>
@@ -81,7 +81,7 @@ export default function Home() {
           </p>
           <div className="mt-16 grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
             <div className="relative" data-reveal="left">
-              <Img src={about.image} alt="EcoLive 254 meeting with community members in Kwale" icon={Users} className="leaf aspect-[5/4] w-full shadow-xl" />
+              <Img src={about.image} alt="EcoLive 254 meeting with community members" icon={Users} className="leaf aspect-[5/4] w-full shadow-xl" />
               <span className="absolute -right-5 -top-5 hidden h-24 w-24 place-items-center rounded-full bg-sun-400 text-center font-display text-sm font-semibold italic leading-tight text-forest-950 sm:grid">Source<br />to sea</span>
             </div>
             <div data-reveal="right">

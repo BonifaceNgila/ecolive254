@@ -1,4 +1,4 @@
-// Starting content for EcoLive 254 (Kwale, Kenya), taken from the organisation's public Facebook page
+// Starting content for EcoLive 254 (Kenya), taken from the organisation's public Facebook page
 // (facebook.com/EcoLive254): its Intro, contact details, posts and photos (Jan–May 2026, plus earlier photos).
 // Everything here can be edited later in the admin dashboard.
 // Photos are stored in MySQL (seeded from server/seed/images) and served from /api/uploads/ecolive/<name>.
@@ -9,12 +9,12 @@ export const settings = {
   site: {
     name: 'EcoLive 254',
     short_name: 'EcoLive',
-    tagline: 'A leading organisation in the field of environmental conservation for livelihood improvement, based in Kwale, Kenya.',
+    tagline: 'A leading organisation in the field of environmental conservation for livelihood improvement, working with rural communities in the arid and semi-arid lands of Kenya.',
     logo: `${IMG}/logo.png`,
     email: 'ecolive.in@gmail.com',
     phone: '0707 880356',
     whatsapp: '+254707880356',
-    address: 'Kwale, Kenya, 80405',
+    address: 'Kenya',
     hours: 'Always open',
     map_embed: '',
     socials: {
@@ -23,9 +23,9 @@ export const settings = {
     },
   },
   hero: {
-    eyebrow: 'Environmental conservation · Kwale, Kenya',
+    eyebrow: 'Environmental conservation · Kenya',
     title: 'From hilltop forests to coastal mangroves, everything is connected.',
-    subtitle: 'EcoLive 254 works hand-in-hand with communities in Kwale County to grow trees, restore forests and mangroves, and build livelihoods that keep nature thriving.',
+    subtitle: 'EcoLive 254 works hand-in-hand with rural communities in Kenya’s arid and semi-arid lands to grow trees, restore forests and mangroves, and build livelihoods that keep nature thriving.',
     image: `${IMG}/school-planting-wide.jpg`,
     primary_cta: 'Get Involved',
     secondary_cta: 'What We Do',
@@ -33,15 +33,15 @@ export const settings = {
   stats: [
     { value: '30', label: 'Trees per person, every year: our call to action' },
     { value: 'S2S', label: 'Source-to-Sea: how we approach conservation' },
-    { value: 'Kwale', label: 'County we call home' },
+    { value: 'ASALs', label: 'Arid and semi-arid lands where we work' },
     { value: '1.7°C', label: 'Projected temperature rise by 2035, why we act now' },
   ],
   about: {
-    intro: 'EcoLive 254 is a leading organisation in the field of environmental conservation for livelihood improvement, based in Kwale County, Kenya. We are committed to being stewards of the earth, working hand-in-hand with communities to ensure a greener, more sustainable tomorrow.',
+    intro: 'EcoLive 254 is a leading organisation in the field of environmental conservation for livelihood improvement. We work with rural communities in the arid and semi-arid areas (ASALs) of Kenya, and we are committed to being stewards of the earth, working hand-in-hand with communities to ensure a greener, more sustainable tomorrow.',
     story: [
       'At the heart of EcoLive 254’s work lies a simple but vital truth: everything is connected. We operate under a holistic Source-to-Sea (S2S) approach, recognising that the health of our hilltop forests and inland farmlands directly dictates the health of our rivers and coastal mangrove ecosystems.',
       'That is why our work runs from the hills to the shore: raising indigenous fruit tree seedlings with youth groups, planting trees with schools and communities, restoring mangroves, supporting kitchen gardens for food security, and speaking up for forests under threat, such as Mrima Forest, a critical biodiversity hotspot seen from the Majoreni mangroves.',
-      'We work alongside the Kenya Forest Service, the County Government of Kwale, community forest associations, schools and fellow conservation groups, and we mark days such as the International Day of Forests, Earth Day and World Environment Day with action on the ground.',
+      'We work alongside the Kenya Forest Service, county governments, community forest associations, schools and fellow conservation groups, and we mark days such as the International Day of Forests, Earth Day and World Environment Day with action on the ground.',
       'Our call is simple: the rains are here, and so is our responsibility. Thirty trees per person, every year, for our climate, our country and Vision 2030.',
     ].join('\n\n'),
     mission: 'To conserve the environment for livelihood improvement: restoring forests, mangroves and farmland with communities so that both nature and people thrive.',
@@ -57,7 +57,7 @@ export const settings = {
   involve: {
     intro: 'The rains are here, and so is our responsibility. Plant with us, partner with us, or support a community tree nursery. Every action counts.',
     volunteer_text: 'Join tree planting days with schools and communities, help at our seedling nurseries, and take part in mangrove restoration and environmental days.',
-    partner_text: 'We work with the Kenya Forest Service, the County Government of Kwale, community forest associations, schools and conservation groups. Partner with us to restore more land and grow green livelihoods.',
+    partner_text: 'We work with the Kenya Forest Service, county governments, community forest associations, schools and conservation groups. Partner with us to restore more land and grow green livelihoods.',
     donate_text: 'Buy seedlings from our youth-run nurseries or support our work: your contribution plants trees, equips nurseries and strengthens community livelihoods.',
     mpesa_paybill: '', mpesa_account: '', mpesa_till: '', bank_details: '',
   },
@@ -98,7 +98,7 @@ export const programs = [
     summary: 'Planting with schools, farmers and communities every rainy season, towards 30 trees per person, every year.',
     image: `${IMG}/school-planting-2.jpg`,
     body: p(
-      'Each person planting one tree builds a greener and healthier world. When the rains come, we take advantage of them, planting with schools, farmers and communities across Kwale County.',
+      'Each person planting one tree builds a greener and healthier world. When the rains come, we take advantage of them, planting with schools, farmers and rural communities across Kenya’s drylands.',
       'Our goal is 30 trees per person, every year: a practical contribution to Kenya’s 15 billion trees target, its Nationally Determined Contributions (NDCs) and Vision 2030.',
       'Learners get their hands in the soil alongside foresters and community members, so the next generation grows up caring for the trees they planted.',
     ),

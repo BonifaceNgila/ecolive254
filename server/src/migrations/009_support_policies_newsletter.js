@@ -31,7 +31,7 @@ export const POLICIES = {
     'Contact us. For any privacy question or request, contact us using the details on our Contact page.',
   ),
   safeguarding: P(
-    'EcoLive 254 works with communities, schools and young people across Kwale County. The safety and wellbeing of everyone who takes part in our activities, and especially of children, comes first.',
+    'EcoLive 254 works with communities, schools and young people in rural communities across Kenya. The safety and wellbeing of everyone who takes part in our activities, and especially of children, comes first.',
     'Our commitment. We have zero tolerance for abuse, exploitation, harassment or neglect of any child or adult by anyone connected to our work: team members, volunteers, partners or visitors.',
     'How we keep people safe. Everyone who works or volunteers with us is expected to follow our code of conduct. Activities with children are supervised by at least two adults and arranged with their school or a parent or guardian. Field activities in mangroves, forests and on the beach are planned with safety in mind (tides, weather, tools and first aid). We only publish photos of people with their permission, and of children only with a parent or guardian’s consent.',
     'Raising a concern. If you are worried about the safety of anyone involved in our work, or about the behaviour of anyone connected to EcoLive 254, please tell us straight away through our Contact page. You can also call Childline Kenya on 116 (free, 24/7). Every concern is taken seriously and handled in confidence.',

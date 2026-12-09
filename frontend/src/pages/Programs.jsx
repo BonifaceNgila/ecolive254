@@ -9,7 +9,7 @@ export function Programs() {
   const { data, loading } = useFetch('programs')
   return (
     <>
-      <PageHero eyebrow="Our work" title="From seed to forest, farm and shore." text="Community-driven conservation across Kwale County, from youth tree nurseries in the hills to mangroves on the coast." />
+      <PageHero eyebrow="Our work" title="From seed to forest, farm and shore." text="Community-driven conservation with rural communities in Kenya’s arid and semi-arid lands, from youth tree nurseries to restored land and shores." />
       <section className="pb-24 pt-8">
         <div className="container-x">
           {loading ? <Loading /> : (

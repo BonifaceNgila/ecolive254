@@ -20,7 +20,7 @@ export default function About() {
 
   return (
     <>
-      <PageHero eyebrow="About us" title="Stewards of the earth, rooted in Kwale." text={about.intro} image={about.image} />
+      <PageHero eyebrow="About us" title="Stewards of the earth, rooted in community." text={about.intro} image={about.image} />
 
       {/* Story: lead paragraph as a pull quote, the rest as columns */}
       <section className="py-24">

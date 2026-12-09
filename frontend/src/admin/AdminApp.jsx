@@ -88,7 +88,7 @@ function Login({ onLogin }) {
       <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-forest-400/20 blur-3xl" aria-hidden="true" />
       <form onSubmit={submit} className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white p-8 shadow-2xl sm:p-10">
         <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-forest-600 via-forest-500 to-brand-500" aria-hidden="true" />
-        <BrandMark sub="Kwale · Kenya" size="h-12 w-12" />
+        <BrandMark sub="Kenya" size="h-12 w-12" />
         <h1 className="mt-8 text-2xl font-bold">Website admin</h1>
         <p className="mt-1 text-sm text-ink-500">Sign in to manage the EcoLive 254 website.</p>
         <div className="mt-8 space-y-4">

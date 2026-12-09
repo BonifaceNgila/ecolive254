@@ -945,12 +945,12 @@ app.get('/sitemap.xml', wrap(async (req, res) => {
 // Link previews (WhatsApp, Facebook, X...) read the HTML without running the app, so the title,
 // description and picture of each page, story and program are written into index.html here.
 const PAGE_META = {
-  '/about': ['About Us', 'Who we are: a community environmental organisation in Kwale County, Kenya.'],
-  '/programs': ['What We Do', 'Mangrove restoration, tree planting, green livelihoods, environmental education and clean coasts in Kwale.'],
+  '/about': ['About Us', 'Who we are: a community environmental organisation working with rural communities in Kenya’s arid and semi-arid lands.'],
+  '/programs': ['What We Do', 'Mangrove restoration, tree planting, green livelihoods, environmental education and clean coasts across Kenya.'],
   '/stories': ['Stories & News', 'News, events and stories from EcoLive 254.'],
   '/gallery': ['Gallery', 'Photos from our planting days, clean-ups and community work.'],
   '/get-involved': ['Get Involved', 'Volunteer, partner with us or donate to restore nature and improve livelihoods.'],
-  '/contact': ['Contact Us', 'Get in touch with EcoLive 254 in Kwale, Kenya.'],
+  '/contact': ['Contact Us', 'Get in touch with EcoLive 254 in Kenya.'],
   '/privacy': ['Privacy Policy', 'How EcoLive 254 collects, uses and protects your personal information.'],
   '/safeguarding': ['Safeguarding', 'How EcoLive 254 keeps children, young people and communities safe.'],
 }

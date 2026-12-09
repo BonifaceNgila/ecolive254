@@ -61,7 +61,7 @@ export default function Footer() {
         </div>
         <div>
           <p className="kicker !text-sun-400">Field notes by email</p>
-          <p className="mb-4 mt-5 text-sm">Planting days, events and stories from Kwale, now and then.</p>
+          <p className="mb-4 mt-5 text-sm">Planting days, events and stories from the field, now and then.</p>
           <NewsletterForm />
         </div>
       </div>
@@ -73,7 +73,7 @@ export default function Footer() {
 
       <div className="relative border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-6 text-xs sm:flex-row">
-          <p>© {new Date().getFullYear()} {site.name || 'EcoLive 254'} · Kwale, Kenya</p>
+          <p>© {new Date().getFullYear()} {site.name || 'EcoLive 254'} · Kenya</p>
           {help.length > 0 && (
             <p className="text-center">Need help now? {help.slice(0, 2).map((l, i) => <span key={l.number}>{i ? ' · ' : ''}{l.name} <a href={telLink(l.number)} className="font-semibold text-white hover:text-sun-400">{l.number}</a></span>)}</p>
           )}

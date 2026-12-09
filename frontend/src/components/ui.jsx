@@ -4,7 +4,7 @@ import { Leaf, Loader2 } from 'lucide-react'
 
 export function useTitle(title) {
   useEffect(() => {
-    document.title = title ? `${title} | EcoLive 254` : 'EcoLive 254 – Conserving nature, improving livelihoods in Kwale'
+    document.title = title ? `${title} | EcoLive 254` : 'EcoLive 254 – Conserving nature, improving livelihoods in Kenya'
   }, [title])
 }
 
@@ -14,7 +14,7 @@ export const LOGO_FALLBACK = '/images/ecolive/logo-mark.svg'
 export const logoFallback = (e) => { if (!e.currentTarget.src.endsWith(LOGO_FALLBACK)) e.currentTarget.src = LOGO_FALLBACK }
 
 /** Wordmark in the logo's style: bold uppercase "ECO-LIVE" + "254". Shared by the site and the CMS. */
-export function Wordmark({ light = false, sub = 'Kwale · Kenya', small = false }) {
+export function Wordmark({ light = false, sub = 'Kenya', small = false }) {
   return (
     <span className="leading-none">
       <span className={`flex items-baseline gap-1 font-sans font-extrabold uppercase tracking-tight ${small ? 'text-lg' : 'text-[1.35rem]'}`}>
