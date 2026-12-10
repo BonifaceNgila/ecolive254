@@ -17,9 +17,9 @@ export const logoFallback = (e) => { if (!e.currentTarget.src.endsWith(LOGO_FALL
 export function Wordmark({ light = false, sub = 'Kenya', small = false }) {
   return (
     <span className="leading-none">
-      <span className={`flex items-baseline gap-1 font-sans font-extrabold uppercase tracking-tight ${small ? 'text-lg' : 'text-[1.35rem]'}`}>
+      <span className={`flex items-baseline gap-1 font-caps font-extrabold uppercase tracking-tight ${small ? 'text-lg' : 'text-[1.35rem]'}`}>
         <span className={light ? 'text-white' : 'text-forest-700'}>Eco-Live</span>
-        <span className={`font-display text-[0.8em] font-semibold italic normal-case ${light ? 'text-sun-400' : 'text-coast-600'}`}>254</span>
+        <span className={`font-caps text-[0.8em] font-extrabold normal-case ${light ? 'text-sun-400' : 'text-coast-600'}`}>254</span>
       </span>
       <span className={`mt-1 block text-[9.5px] font-bold uppercase tracking-[0.3em] ${light ? 'text-white/60' : 'text-ink-500'}`}>{sub}</span>
     </span>
@@ -48,7 +48,7 @@ export function Img({ src, alt = '', className = '', icon: IconC = Leaf }) {
   )
 }
 
-/** Editorial section label: "01 — Who we are", then a serif title. `accent` is shown in italics after the title. */
+/** Editorial section label: "01 — Who we are", then a bold title. `accent` is shown in the brand green after the title. */
 export function SectionHeading({ eyebrow, num, title, accent, text, center = false, light = false, className = 'mb-12' }) {
   return (
     <div className={`${center ? 'mx-auto text-center' : ''} max-w-3xl ${className}`}>
@@ -97,7 +97,7 @@ export function RichText({ html, className = '' }) {
   const safe = useMemo(() => renderRichText(html), [html])
   return (
     <div
-      className={`rich-text prose prose-lg max-w-none prose-headings:font-display prose-headings:font-semibold prose-headings:text-forest-900 prose-a:text-forest-700 prose-a:decoration-sun-400 prose-strong:text-forest-900 prose-img:rounded-[1.5rem_0.4rem_1.5rem_0.4rem] prose-li:marker:text-forest-500 ${className}`}
+      className={`rich-text prose prose-lg max-w-none prose-headings:font-display prose-headings:font-extrabold prose-headings:text-ink-900 prose-p:text-ink-700 prose-li:text-ink-700 prose-blockquote:text-coast-600 prose-blockquote:border-coast-500 prose-a:text-forest-700 prose-a:decoration-sun-400 prose-strong:text-coast-600 prose-img:rounded-[1.5rem_0.4rem_1.5rem_0.4rem] prose-li:marker:text-forest-500 ${className}`}
       dangerouslySetInnerHTML={{ __html: safe }}
     />
   )

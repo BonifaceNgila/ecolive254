@@ -27,7 +27,7 @@ export function Contact() {
               <div key={it.label} className="grid grid-cols-[3rem_1fr] items-start gap-4 border-b border-forest-900/10 py-6">
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-forest-700 text-white"><it.icon className="h-5 w-5" aria-hidden="true" /></span>
                 <div>
-                  <dt className="text-xs font-bold uppercase tracking-[0.18em] text-coast-600"><span className="font-display normal-case italic tracking-normal text-forest-500">0{i + 1}</span> · {it.label}</dt>
+                  <dt className="text-xs font-bold uppercase tracking-[0.18em] text-coast-600"><span className="font-display normal-case tracking-normal text-forest-500">0{i + 1}</span> · {it.label}</dt>
                   <dd className="mt-1.5 font-display text-xl text-forest-950">
                     {it.href
                       ? <a href={it.href} target={it.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="underline decoration-forest-900/15 decoration-2 underline-offset-4 hover:decoration-sun-400">{it.value}</a>
@@ -59,7 +59,7 @@ export function NotFound() {
   return (
     <section className="grid min-h-[70vh] place-items-center px-4 pt-24 text-center">
       <div>
-        <p className="font-display text-9xl italic text-forest-300">404</p>
+        <p className="font-display text-9xl text-forest-300">404</p>
         <h1 className="mt-4 font-display text-4xl">This path has grown over.</h1>
         <p className="mt-3 text-ink-500">The page you are looking for doesn&apos;t exist or has moved.</p>
         <Link to="/" className="btn-primary mt-8">Back to home</Link>

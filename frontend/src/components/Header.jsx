@@ -73,7 +73,7 @@ export default function Header() {
             {NAV.map((n, i) => (
               <NavLink key={n.to} to={n.to} end={n.to === '/'}
                 className={({ isActive }) => `flex items-baseline gap-4 border-b border-forest-900/10 py-4 font-display text-2xl ${isActive ? 'text-forest-700' : 'text-forest-950'}`}>
-                <span className="font-display text-sm italic text-forest-500">0{i + 1}</span>{n.label}
+                <span className="font-display text-sm text-forest-500">0{i + 1}</span>{n.label}
               </NavLink>
             ))}
             <Link to="/get-involved" className="btn-primary mt-5">Plant with us</Link>

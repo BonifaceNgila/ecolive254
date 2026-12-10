@@ -21,7 +21,7 @@ export function Programs() {
                   </Link>
                   <div>
                     <p className="flex items-center gap-4">
-                      <span className="font-display text-5xl italic text-sun-500">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="font-display text-5xl text-sun-500">{String(i + 1).padStart(2, '0')}</span>
                       <span className="grid h-11 w-11 place-items-center rounded-full bg-forest-700 text-white"><Icon name={p.icon} className="h-5 w-5" /></span>
                     </p>
                     <h2 className="mt-5 font-display text-3xl sm:text-4xl">{p.title}</h2>

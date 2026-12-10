@@ -122,6 +122,7 @@ export default function SettingsPage() {
             <p className="text-sm text-ink-500">A highlighted campaign section on the homepage, below “Who we are”. Turn it off when the campaign ends.</p>
             <Toggle label="Show the campaign on the homepage" checked={!!sec.enabled} onChange={setKey('enabled')} />
             {text('eyebrow', 'Small label above the title', 'e.g. Our campaign')}
+            {text('hashtag', 'Badge on the photo (optional)', 'e.g. #366TreeChallenge')}
             {area('title', 'Campaign title', null, 2)}
             {area('goal', 'Goal', null, 3)}
             <div className="grid gap-6 md:grid-cols-2">

@@ -29,7 +29,7 @@ export default function PolicyPage({ kind }) {
       <section className="pb-24">
         <div className="container-x max-w-3xl">
           {!loaded ? <Loading className="py-10" /> : text ? (
-            <article className="prose prose-lg max-w-none prose-headings:font-display prose-headings:font-semibold prose-headings:text-forest-900">
+            <article className="prose prose-lg max-w-none prose-headings:font-display prose-headings:font-extrabold prose-headings:text-ink-900 prose-p:text-ink-700 prose-li:text-ink-700 prose-strong:text-coast-600">
               <Section text={text} />
               {updated && !isNaN(updated) && <p className="text-sm text-ink-500">Last updated: {updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>}
             </article>

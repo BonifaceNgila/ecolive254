@@ -63,7 +63,7 @@ export default function Gallery() {
           <button onClick={(e) => { e.stopPropagation(); setOpen((open - 1 + items.length) % items.length) }} className="absolute left-2 p-3 text-white sm:left-6" aria-label="Previous"><ChevronLeft className="h-10 w-10" /></button>
           <figure onClick={(e) => e.stopPropagation()} className="max-h-full max-w-5xl">
             <img src={items[open].image} alt={items[open].title} className="max-h-[80vh] rounded-xl object-contain" />
-            {items[open].title && <figcaption className="mt-4 text-center font-display text-lg italic text-white/85">{items[open].title}</figcaption>}
+            {items[open].title && <figcaption className="mt-4 text-center font-display text-lg text-white/85">{items[open].title}</figcaption>}
           </figure>
           <button onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % items.length) }} className="absolute right-2 p-3 text-white sm:right-6" aria-label="Next"><ChevronRight className="h-10 w-10" /></button>
         </div>

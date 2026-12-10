@@ -15,7 +15,7 @@ export function ProgramCard({ p, index = 0 }) {
       <span className="absolute inset-0 bg-gradient-to-t from-forest-950/95 via-forest-950/35 to-transparent" aria-hidden="true" />
       <span className="absolute left-5 top-5 grid h-11 w-11 place-items-center rounded-full bg-paper/90 text-forest-700 backdrop-blur"><Icon name={p.icon} className="h-5 w-5" /></span>
       <span className="absolute inset-x-0 bottom-0 p-6">
-        <span className="font-display text-sm italic text-sun-400">{num(index)}</span>
+        <span className="font-caps text-sm font-extrabold text-coast-600">{num(index)}</span>
         <span className="mt-1 block font-display text-2xl font-semibold leading-tight text-white">{p.title}</span>
         <span className="mt-3 line-clamp-2 block text-sm text-white/75">{p.summary}</span>
         <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-white">
