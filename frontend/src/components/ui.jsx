@@ -1,25 +1,25 @@
 import { useEffect, useMemo } from 'react'
 import { renderRichText } from '../lib/richtext'
 import { Leaf, Loader2 } from 'lucide-react'
+import { ct, plain } from '../lib/colorText'
 
 export function useTitle(title) {
   useEffect(() => {
-    document.title = title ? `${title} | EcoLive 254` : 'EcoLive 254 – Conserving nature, improving livelihoods in Kenya'
+    document.title = title ? `${plain(title)} | Ecolive Kenya` : 'Ecolive Kenya – Conserving nature, improving livelihoods in Kenya'
   }, [title])
 }
 
-// The official ECO-LIVE logo. Until frontend/public/images/ecolive/logo.png exists, the SVG mark is shown.
+// The official ECOLIVE logo. Until frontend/public/images/ecolive/logo.png exists, the SVG mark is shown.
 export const LOGO_MARK = '/images/ecolive/logo.png'
 export const LOGO_FALLBACK = '/images/ecolive/logo-mark.svg'
 export const logoFallback = (e) => { if (!e.currentTarget.src.endsWith(LOGO_FALLBACK)) e.currentTarget.src = LOGO_FALLBACK }
 
-/** Wordmark in the logo's style: bold uppercase "ECO-LIVE" + "254". Shared by the site and the CMS. */
+/** Wordmark in the logo's style: bold uppercase "ECOLIVE" with "KENYA" below. Shared by the site and the CMS. */
 export function Wordmark({ light = false, sub = 'Kenya', small = false }) {
   return (
     <span className="leading-none">
       <span className={`flex items-baseline gap-1 font-caps font-extrabold uppercase tracking-tight ${small ? 'text-lg' : 'text-[1.35rem]'}`}>
-        <span className={light ? 'text-white' : 'text-forest-700'}>Eco-Live</span>
-        <span className={`font-caps text-[0.8em] font-extrabold normal-case ${light ? 'text-sun-400' : 'text-coast-600'}`}>254</span>
+        <span className={light ? 'text-white' : 'text-forest-700'}>Ecolive</span>
       </span>
       <span className={`mt-1 block text-[9.5px] font-bold uppercase tracking-[0.3em] ${light ? 'text-white/60' : 'text-ink-500'}`}>{sub}</span>
     </span>
@@ -32,7 +32,7 @@ export function Logo({ site = {}, light = false }) {
       <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-white ring-1 ring-forest-900/10">
         <img src={site.logo || LOGO_MARK} onError={logoFallback} alt="" className="h-full w-full object-contain p-0.5" />
       </span>
-      <span className="sr-only">{site.name || 'EcoLive 254'}</span>
+      <span className="sr-only">{site.name || 'Ecolive Kenya'}</span>
       <span aria-hidden="true"><Wordmark light={light} /></span>
     </span>
   )
@@ -40,6 +40,7 @@ export function Logo({ site = {}, light = false }) {
 
 /** Image with a branded placeholder when no image has been uploaded yet. */
 export function Img({ src, alt = '', className = '', icon: IconC = Leaf }) {
+  alt = plain(alt) || ''
   if (src) return <img src={src} alt={alt} loading="lazy" className={`object-cover ${className}`} />
   return (
     <div className={`contours relative grid place-items-center overflow-hidden bg-forest-800 ${className}`} role="img" aria-label={alt}>
@@ -56,13 +57,13 @@ export function SectionHeading({ eyebrow, num, title, accent, text, center = fal
         <p className={`kicker ${center ? 'justify-center' : ''} ${light ? '!text-sun-400' : ''}`}>
           {num && <span className={`kicker-num ${light ? '!text-white/60' : ''}`}>{num}</span>}
           <span className="kicker-line" aria-hidden="true" />
-          {eyebrow}
+          {ct(eyebrow)}
         </p>
       )}
       <h2 className={`display-lg mt-4 ${light ? '!text-white' : ''}`}>
-        {title}{accent && <> <span className={`accent ${light ? '!text-sun-400' : ''}`}>{accent}</span></>}
+        {ct(title)}{accent && <> <span className={`accent ${light ? '!text-sun-400' : ''}`}>{ct(accent)}</span></>}
       </h2>
-      {text && <p className={`mt-5 text-lg leading-relaxed ${light ? 'text-white/75' : 'text-ink-500'}`}>{text}</p>}
+      {text && <p className={`mt-5 text-lg leading-relaxed ${light ? 'text-white/75' : 'text-ink-500'}`}>{ct(text)}</p>}
     </div>
   )
 }
@@ -75,10 +76,10 @@ export function PageHero({ title, text, eyebrow, image }) {
       <div className={`container-x relative grid items-end gap-10 ${image ? 'lg:grid-cols-[1.25fr_1fr]' : ''}`}>
         <div className="fade-up">
           {eyebrow && (
-            <p className="kicker"><span className="kicker-line" aria-hidden="true" />{eyebrow}</p>
+            <p className="kicker"><span className="kicker-line" aria-hidden="true" />{ct(eyebrow)}</p>
           )}
-          <h1 className="display-xl mt-5 max-w-4xl">{title}</h1>
-          {text && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-500">{text}</p>}
+          <h1 className="display-xl mt-5 max-w-4xl">{ct(title)}</h1>
+          {text && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-500">{ct(text)}</p>}
         </div>
         {image && (
           <div className="fade-up relative hidden lg:block" style={{ '--d': '150ms' }}>
@@ -121,7 +122,7 @@ export function Paragraphs({ text = '', className = '' }) {
     .filter(Boolean)
     .map((p, i) => (
       <p key={i} className={className}>
-        {p}
+        {ct(p)}
       </p>
     ))
 }

@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "EcoLive 254 website (React) with a Node.js + MySQL CMS",
+  "description": "Ecolive Kenya website (React) with a Node.js + MySQL CMS",
   "engines": {
     "node": ">=18.17"
   },

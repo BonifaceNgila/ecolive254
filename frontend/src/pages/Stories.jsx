@@ -6,6 +6,7 @@ import { PostCard } from '../components/Cards'
 import { ErrorState, Img, Loading, PageHero, RichText, useTitle } from '../components/ui'
 import { EmbedFrame } from '../components/Embed'
 import { parseEmbed } from '../lib/embeds'
+import { ct, plain } from '../lib/colorText'
 
 export function Stories() {
   useTitle('Stories & News')
@@ -37,8 +38,8 @@ export function Stories() {
                   </div>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-coast-600">Latest · {categoryLabel(lead.category)} · <span className="text-ink-500">{formatDate(lead.published_at)}</span></p>
-                    <h2 className="mt-4 font-display text-3xl leading-tight transition group-hover:text-forest-600 sm:text-5xl">{lead.title}</h2>
-                    <p className="mt-5 text-lg leading-relaxed text-ink-500">{lead.excerpt}</p>
+                    <h2 className="mt-4 font-display text-3xl leading-tight transition group-hover:text-forest-600 sm:text-5xl">{ct(lead.title)}</h2>
+                    <p className="mt-5 text-lg leading-relaxed text-ink-500">{ct(lead.excerpt)}</p>
                     <span className="link-arrow mt-7">Read the story</span>
                   </div>
                 </Link>
@@ -79,7 +80,7 @@ export function PostDetail() {
         <div className="container-x max-w-4xl">
           <Link to="/stories" className="link-arrow"><ArrowLeft className="h-4 w-4" /> The journal</Link>
           <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-coast-600">{categoryLabel(post.category)}</p>
-          <h1 className="display-xl mt-4">{post.title}</h1>
+          <h1 className="display-xl mt-4">{ct(post.title)}</h1>
           <div className="mt-6 flex flex-wrap items-center gap-5 text-sm text-ink-500">
             <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4" />{formatDate(post.published_at)}</span>
             {post.author && <span className="flex items-center gap-1.5"><UserRound className="h-4 w-4" />{post.author}</span>}
@@ -90,12 +91,12 @@ export function PostDetail() {
         <div className="container-x max-w-4xl">
           {featured
             ? <div className="mb-10"><EmbedFrame info={featured} /></div>
-            : post.image && <Img src={post.image} alt={post.title} icon={Newspaper} className="leaf mb-12 aspect-[16/9] w-full" />}
+            : post.image && <Img src={post.image} alt={plain(post.title)} icon={Newspaper} className="leaf mb-12 aspect-[16/9] w-full" />}
           <RichText html={post.body} />
           <div className="mt-12 flex flex-wrap items-center gap-3 border-t border-forest-900/10 pt-8">
             <span className="text-sm font-semibold text-ink-900">Share:</span>
             <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noreferrer" className="btn-ghost py-2"><Facebook className="h-4 w-4" />Facebook</a>
-            <a href={waLink('', `${post.title} ${url}`)} target="_blank" rel="noreferrer" className="btn-ghost py-2"><MessageCircle className="h-4 w-4" />WhatsApp</a>
+            <a href={waLink('', `${ct(post.title)} ${url}`)} target="_blank" rel="noreferrer" className="btn-ghost py-2"><MessageCircle className="h-4 w-4" />WhatsApp</a>
           </div>
         </div>
       </section>

@@ -8,6 +8,11 @@
   h1, h2, h3, h4 { @apply font-display font-extrabold tracking-tight text-ink-900; }
 }
 
+/* ---------- Text colours chosen in the CMS (lib/colorText.jsx) ---------- */
+.tc-green { color: #315d34; }
+.tc-brown { color: #815229; }
+.tc-white { color: #ffffff; }
+
 /* ---------- Accessibility baseline ---------- */
 :focus-visible { outline: 3px solid #815229; outline-offset: 3px; border-radius: 6px; }
 .skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 100; padding: .75rem 1.25rem; border-radius: 9999px; background: #315d34; color: #fff; font-weight: 600; transition: top .2s; }
@@ -190,7 +195,7 @@ html.a11y-noanim .marquee-group[aria-hidden] { display: none; }
 @keyframes cue { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
 .scroll-cue span { animation: cue 1.8s ease-in-out infinite; }
 
-/* ---------- EcoLive motifs ---------- */
+/* ---------- Ecolive motifs ---------- */
 /* Faint leaf pattern for light sections */
 .leaves {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23315d34' stroke-opacity='.09' stroke-width='1.5'%3E%3Cpath d='M20 60c0-18 14-32 34-34 0 20-14 34-34 34z'/%3E%3Cpath d='M20 60c10-10 20-20 34-34'/%3E%3Cpath d='M78 110c2-16 16-28 34-28-2 18-16 30-34 28z'/%3E%3Cpath d='M78 110c10-8 22-18 34-28'/%3E%3C/g%3E%3C/svg%3E");
@@ -201,7 +206,7 @@ html.a11y-noanim .marquee-group[aria-hidden] { display: none; }
 .sway { animation: sway 6s ease-in-out infinite; transform-origin: bottom center; }
 
 /* =====================================================================
-   EcoLive "field journal" design (public site)
+   Ecolive "field journal" design (public site)
    ===================================================================== */
 @layer components {
   /* Leaf-shaped corners: big curves on two opposite corners */

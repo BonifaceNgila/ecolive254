@@ -1,11 +1,11 @@
 # Social media photos
 
-Put the photos from EcoLive 254's Instagram and Facebook here, then import them into the website.
+Put the photos from Ecolive Kenya's Instagram and Facebook here, then import them into the website.
 Files in this folder are not committed to git; only this note is.
 
 ## 1. Download the photos
 
-**Instagram** (signed in as the EcoLive 254 account):
+**Instagram** (signed in as the Ecolive Kenya account):
 Settings → Accounts Centre → Your information and permissions → Download your information →
 choose the Instagram account → *Some of your information* → tick **Content** → format **JSON**, media quality **High** → Create files.
 Instagram emails a link when the download is ready (it can take a few hours).

@@ -1,6 +1,6 @@
-# EcoLive 254 – Website & CMS
+# Ecolive Kenya – Website & CMS
 
-Website for **EcoLive 254 (Kenya)**, with a built-in content management system (CMS) so staff can update the site without touching code.
+Website for **Ecolive Kenya (Kenya)**, with a built-in content management system (CMS) so staff can update the site without touching code.
 
 - **Frontend:** React + Vite + Tailwind CSS (`/frontend`)
 - **Backend / CMS API:** Node.js + Express (`/server`)
@@ -40,7 +40,7 @@ Open http://localhost:5173 for the website and http://localhost:5173/admin for t
 | Inbox | Messages from the Contact, Volunteer and Partner forms |
 | Users | Add editors/admins |
 
-**Starter content** comes from EcoLive 254's public Facebook page (facebook.com/EcoLive254), as of December 2026: the Intro text, contact details (0707 880356, ecolive.in@gmail.com), six posts from March–May 2026 (as Journal stories), 38 photos (as the Gallery, programme and page images, in `server/seed/images/`) and the ECO-LIVE logo. The text lives in [server/src/content.js](server/src/content.js). The About story, programme descriptions and values were written from those posts. **Have the team review them.**
+**Starter content** comes from Ecolive Kenya's public Facebook page (facebook.com/EcoLive254), as of December 2026: the Intro text, contact details (0707 880356, ecolive.in@gmail.com), six posts from March–May 2026 (as Journal stories), 38 photos (as the Gallery, programme and page images, in `server/seed/images/`) and the ECOLIVE logo. The text lives in [server/src/content.js](server/src/content.js). The About story, programme descriptions and values were written from those posts. **Have the team review them.**
 
 **Still to fill in** (Pages & Settings): M-Pesa / bank details, office hours, and whether WhatsApp uses the same number. No team members or testimonials are seeded, so those sections stay hidden until they're added. Many photos show school learners: confirm the organisation has consent to publish them on the website, as it did on Facebook.
 

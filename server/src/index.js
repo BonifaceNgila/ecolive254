@@ -1,4 +1,4 @@
-// EcoLive 254 – website server (Express + MySQL)
+// Ecolive Kenya – website server (Express + MySQL)
 // Serves the JSON CMS API under /api, uploaded images from MySQL under /api/uploads,
 // and the built React site for everything else.
 import express from 'express'
@@ -72,7 +72,9 @@ const fail = (status, message) => { throw new HttpError(status, message) }
 const wrap = (fn) => (req, res, next) => { try { const r = fn(req, res, next); if (r?.catch) r.catch(next) } catch (e) { next(e) } }
 const BOM = String.fromCharCode(0xfeff) // lets Excel open UTF-8 CSV files correctly
 const str = (v, max = 100000) => String(v ?? '').trim().slice(0, max)
-const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 180).replace(/-+$/, '') || 'item'
+// CMS colour tags ([brown]…[/brown], [color=#1a2b3c]…[/color]) are formatting only: strip them for slugs and meta tags
+const noColorTags = (s) => String(s ?? '').replace(/\[\/?(?:green|brown|white|color)(?:=#[0-9a-fA-F]{6})?\]/g, '')
+const slugify = (s) => noColorTags(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 180).replace(/-+$/, '') || 'item'
 
 // Maximum lengths of VARCHAR columns (strict-mode MySQL rejects longer values instead of trimming)
 const MAXLEN = { title: 255, icon: 50, image: 500, photo: 500, logo: 500, url: 500, media_url: 500, category: 30, author: 160, name: 160, role: 160, album: 120 }
@@ -947,16 +949,16 @@ app.get('/sitemap.xml', wrap(async (req, res) => {
 const PAGE_META = {
   '/about': ['About Us', 'Who we are: a community environmental organisation working with rural communities in Kenya’s arid and semi-arid lands.'],
   '/programs': ['What We Do', 'Mangrove restoration, tree planting, green livelihoods, environmental education and clean coasts across Kenya.'],
-  '/stories': ['Stories & News', 'News, events and stories from EcoLive 254.'],
+  '/stories': ['Stories & News', 'News, events and stories from Ecolive Kenya.'],
   '/gallery': ['Gallery', 'Photos from our planting days, clean-ups and community work.'],
   '/get-involved': ['Get Involved', 'Volunteer, partner with us or donate to restore nature and improve livelihoods.'],
-  '/contact': ['Contact Us', 'Get in touch with EcoLive 254 in Kenya.'],
-  '/privacy': ['Privacy Policy', 'How EcoLive 254 collects, uses and protects your personal information.'],
-  '/safeguarding': ['Safeguarding', 'How EcoLive 254 keeps children, young people and communities safe.'],
+  '/contact': ['Contact Us', 'Get in touch with Ecolive Kenya in Kenya.'],
+  '/privacy': ['Privacy Policy', 'How Ecolive Kenya collects, uses and protects your personal information.'],
+  '/safeguarding': ['Safeguarding', 'How Ecolive Kenya keeps children, young people and communities safe.'],
 }
 const htmlEsc = (t) => String(t ?? '').replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]))
 const plain = (html, max = 200) => {
-  const t = String(html || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim()
+  const t = noColorTags(html).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim()
   return t.length > max ? `${t.slice(0, max - 1)}…` : t
 }
 let indexHtml = null
@@ -965,7 +967,7 @@ async function pageMeta(urlPath) {
   if (m && dbReady) {
     const table = m[1] === 'stories' ? 'posts' : 'programs'
     const row = await one(`SELECT title, ${table === 'posts' ? 'excerpt' : 'summary'} AS text, body, image FROM ${table} WHERE slug = ? AND published = 1`, [decodeURIComponent(m[2])])
-    if (row) return { title: row.title, description: plain(row.text || row.body), image: row.image, type: 'article' }
+    if (row) return { title: noColorTags(row.title), description: plain(row.text || row.body), image: row.image, type: 'article' }
   }
   const p = PAGE_META[urlPath.replace(/\/$/, '')]
   return p ? { title: p[0], description: p[1] } : null
@@ -979,7 +981,7 @@ function withMeta(html, meta, req) {
   const img = (html.match(/<meta property="og:image" content="([^"]*)"/) || [])[1]
   if (img) out = set(out, 'property="og:image"', abs(img))
   if (meta) {
-    out = out.replace(/<title>[^<]*<\/title>/, () => `<title>${htmlEsc(`${meta.title} | EcoLive 254`)}</title>`)
+    out = out.replace(/<title>[^<]*<\/title>/, () => `<title>${htmlEsc(`${meta.title} | Ecolive Kenya`)}</title>`)
     out = set(out, 'name="description"', meta.description)
     out = set(out, 'property="og:title"', meta.title)
     out = set(out, 'property="og:description"', meta.description)
@@ -1041,7 +1043,7 @@ app.use((err, req, res, _next) => {
 })
 
 const server = app.listen(config.port, () => {
-  console.log(`EcoLive 254 server running on http://localhost:${config.port}`)
+  console.log(`Ecolive Kenya server running on http://localhost:${config.port}`)
   initDb()
 })
 server.on('error', (err) => {

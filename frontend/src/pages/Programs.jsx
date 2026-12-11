@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, Sprout } from 'lucide-react'
 import { useFetch } from '../lib/useFetch'
 import { Icon } from '../lib/icons'
 import { ErrorState, Img, Loading, PageHero, RichText, useTitle } from '../components/ui'
+import { ct, plain } from '../lib/colorText'
 
 export function Programs() {
   useTitle('Our Work')
@@ -24,8 +25,8 @@ export function Programs() {
                       <span className="font-display text-5xl text-sun-500">{String(i + 1).padStart(2, '0')}</span>
                       <span className="grid h-11 w-11 place-items-center rounded-full bg-forest-700 text-white"><Icon name={p.icon} className="h-5 w-5" /></span>
                     </p>
-                    <h2 className="mt-5 font-display text-3xl sm:text-4xl">{p.title}</h2>
-                    <p className="mt-4 text-lg leading-relaxed text-ink-500">{p.summary}</p>
+                    <h2 className="mt-5 font-display text-3xl sm:text-4xl">{ct(p.title)}</h2>
+                    <p className="mt-4 text-lg leading-relaxed text-ink-500">{ct(p.summary)}</p>
                     <Link to={`/programs/${p.slug}`} className="link-arrow mt-7">Read more <ArrowUpRight className="h-4 w-4" /></Link>
                   </div>
                 </article>
@@ -50,7 +51,7 @@ export function ProgramDetail() {
   const others = all?.filter((x) => x.slug !== slug) || []
   return (
     <>
-      <PageHero eyebrow="Our work" title={p.title} text={p.summary} image={p.image} />
+      <PageHero eyebrow="Our work" title={plain(p.title)} text={p.summary} image={p.image} />
       <section className="py-16">
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_340px]">
           <article className="max-w-3xl">
@@ -72,7 +73,7 @@ export function ProgramDetail() {
                     <li key={x.id}>
                       <Link to={`/programs/${x.slug}`} className="group flex items-center gap-3 border-b border-forest-900/10 py-3.5 text-sm font-semibold text-forest-950 hover:text-forest-600">
                         <Icon name={x.icon} className="h-4 w-4 shrink-0 text-forest-500" />
-                        <span className="flex-1">{x.title}</span>
+                        <span className="flex-1">{ct(x.title)}</span>
                         <ArrowUpRight className="h-4 w-4 text-forest-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </Link>
                     </li>

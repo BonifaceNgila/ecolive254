@@ -110,7 +110,7 @@ const insertSql = (table, row) => mysql.format(`INSERT INTO ${table} (${Object.k
 if (outFile) {
   const out = fs.createWriteStream(path.resolve(process.cwd(), outFile))
   const w = (s) => out.write(`${s};\n`)
-  out.write(`-- EcoLive 254: full site data for MySQL\n-- Generated ${new Date().toISOString()} from ${path.basename(sqlitePath)}\n`)
+  out.write(`-- Ecolive Kenya: full site data for MySQL\n-- Generated ${new Date().toISOString()} from ${path.basename(sqlitePath)}\n`)
   out.write('-- Import with cPanel > phpMyAdmin > (select the database) > Import.\n-- WARNING: replaces any existing website data in the selected database.\n\n')
   w('SET NAMES utf8mb4')
   w("SET time_zone = '+00:00'")

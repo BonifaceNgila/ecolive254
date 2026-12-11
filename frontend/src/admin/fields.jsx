@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react'
 import {
-  ImagePlus, Upload, X, Loader2, CheckCircle2, TriangleAlert,
+  ImagePlus, Upload, X, Loader2, CheckCircle2, TriangleAlert, Palette, Eraser,
 } from 'lucide-react'
 import { uploadImage } from '../lib/api'
 import { ICONS } from '../lib/icons'
 import { parseEmbed, EMBED_SERVICES } from '../lib/embeds'
 import { EmbedFrame } from '../components/Embed'
+import { TEXT_COLORS, applyColor, hasColor, isHex, ct } from '../lib/colorText'
 
 export function Field({ label, hint, children }) {
   return (
@@ -14,6 +15,55 @@ export function Field({ label, hint, children }) {
       {children}
       {hint && <span className="mt-1 block text-xs text-ink-500">{hint}</span>}
     </label>
+  )
+}
+
+/**
+ * Text input / textarea with colour formatting: select words, then click a corporate colour (green, brown,
+ * white) or pick any exact colour (colour picker or hex code) and press Apply. Clear removes colour from the
+ * selection (or from the whole field when nothing is selected). Stored as [brown]…[/brown] / [color=#hex]…[/color].
+ */
+export function ColorText({ value, onChange, multiline = false, rows = 4, className = 'input', ...rest }) {
+  const ref = useRef(null)
+  const sel = useRef({ start: 0, end: 0 })
+  const [pick, setPick] = useState('#815229')
+  const [hex, setHex] = useState('#815229')
+  const remember = () => { const el = ref.current; if (el) sel.current = { start: el.selectionStart ?? 0, end: el.selectionEnd ?? 0 } }
+  const apply = (color) => {
+    const r = applyColor(value, sel.current.start, sel.current.end, color)
+    onChange(r.value)
+    sel.current = { start: r.start, end: r.end }
+    requestAnimationFrame(() => { const el = ref.current; if (el) { el.focus(); el.setSelectionRange(r.start, r.end) } })
+  }
+  const keep = (e) => e.preventDefault() // buttons keep the text selection
+  const Tag = multiline ? 'textarea' : 'input'
+  const hexOk = isHex(hex)
+  return (
+    <span className="block">
+      <Tag ref={ref} className={className} rows={multiline ? rows : undefined} value={value || ''}
+        onChange={(e) => { onChange(e.target.value); remember() }} onSelect={remember} onKeyUp={remember} onMouseUp={remember} {...rest} />
+      <span role="toolbar" aria-label="Text colour" className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-ink-500">
+        <Palette className="h-3.5 w-3.5" aria-hidden="true" />
+        <span className="mr-1">Colour selected text:</span>
+        {TEXT_COLORS.map((c) => (
+          <button key={c.key} type="button" onMouseDown={keep} onClick={() => apply(c.key)} title={c.label + ' (' + c.hex + ')'} aria-label={'Colour selected text ' + c.label}
+            className="h-6 w-6 rounded-full ring-1 ring-forest-900/25 transition hover:scale-110 focus-visible:ring-2" style={{ background: c.hex }} />
+        ))}
+        <span className="mx-1 h-4 w-px bg-forest-900/15" aria-hidden="true" />
+        <input type="color" value={pick} onMouseDown={remember} onChange={(e) => { setPick(e.target.value); setHex(e.target.value) }} aria-label="Pick an exact colour"
+          className="h-6 w-8 cursor-pointer rounded border border-forest-900/20 bg-white p-0" />
+        <input value={hex} onChange={(e) => { const v = e.target.value.trim(); setHex(v); if (isHex(v)) setPick(v.toLowerCase()) }} onFocus={remember} aria-label="Exact colour as hex code"
+          placeholder="#815229" maxLength={7} className={'w-20 rounded border px-1.5 py-0.5 font-mono text-[11px] ' + (hexOk ? 'border-forest-900/20' : 'border-red-400')} />
+        <button type="button" onMouseDown={keep} onClick={() => hexOk && apply(hex)} disabled={!hexOk} className="rounded border border-forest-900/20 px-2 py-0.5 font-semibold text-ink-700 hover:bg-forest-50 disabled:opacity-40">Apply</button>
+        <button type="button" onMouseDown={keep} onClick={() => apply(null)} title="Remove colour from the selection (or the whole field if nothing is selected)"
+          className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 hover:bg-forest-50"><Eraser className="h-3.5 w-3.5" aria-hidden="true" />Clear</button>
+      </span>
+      {hasColor(value) && (
+        <span className={'mt-2 block whitespace-pre-line rounded-lg px-3 py-2 text-sm ' + (/\[white\]/.test(value) ? 'bg-forest-700 text-white/85' : 'bg-forest-50 text-ink-700')}>
+          <span className="mr-2 text-[10px] font-bold uppercase tracking-wider opacity-60">Preview</span>{ct(value)}
+        </span>
+      )}
+    </span>
   )
 }
 

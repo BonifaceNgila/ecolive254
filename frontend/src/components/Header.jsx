@@ -33,7 +33,7 @@ export default function Header() {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${overHero ? 'bg-transparent' : 'bg-paper/95 shadow-[0_1px_0_rgba(21,29,18,.08)] backdrop-blur'}`}>
       <div className={`container-x flex items-center justify-between transition-all ${scrolled ? 'h-[4.5rem]' : 'h-24'}`}>
-        <Link to="/" aria-label="EcoLive 254 home">
+        <Link to="/" aria-label="Ecolive Kenya home">
           <Logo site={site} light={overHero} />
         </Link>
 

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useFetch } from '../lib/useFetch'
 import { Loading, PageHero, useTitle } from '../components/ui'
+import { ct, plain } from '../lib/colorText'
 
 export default function Gallery() {
   useTitle('Gallery')
@@ -45,10 +46,10 @@ export default function Gallery() {
               )}
               <div className="grid grid-flow-dense auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] md:grid-cols-4">
                 {items.map((g, i) => (
-                  <button key={g.id} onClick={() => setOpen(i)} aria-label={`View photo${g.title ? `: ${g.title}` : ''}`}
+                  <button key={g.id} onClick={() => setOpen(i)} aria-label={`View photo${g.title ? `: ${ct(g.title)}` : ''}`}
                     className={`group relative overflow-hidden text-left ${i % 7 === 0 ? 'leaf col-span-2 row-span-2' : i % 7 === 3 ? 'leaf-sm row-span-2' : 'leaf-sm'}`}>
-                    <img src={g.image} alt={g.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-950/90 to-transparent p-4 pt-10 text-sm font-semibold text-white opacity-0 transition group-hover:opacity-100">{g.title}</span>
+                    <img src={g.image} alt={plain(g.title)} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-950/90 to-transparent p-4 pt-10 text-sm font-semibold text-white opacity-0 transition group-hover:opacity-100">{ct(g.title)}</span>
                   </button>
                 ))}
               </div>

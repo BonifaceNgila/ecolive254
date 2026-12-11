@@ -10,9 +10,11 @@ import Image from '@tiptap/extension-image'
 import Underline from '@tiptap/extension-underline'
 import TextAlign from '@tiptap/extension-text-align'
 import Placeholder from '@tiptap/extension-placeholder'
+import { TextColor } from './textColor'
+import { TEXT_COLORS, isHex } from '../../lib/colorText'
 import {
   Bold, Italic, Underline as UnderlineIcon, Strikethrough, Heading2, Heading3, List, ListOrdered, Quote, Minus,
-  AlignLeft, AlignCenter, Link2, ImagePlus, Clapperboard, Paperclip, Undo2, Redo2, Loader2, ScanText,
+  AlignLeft, AlignCenter, Link2, ImagePlus, Clapperboard, Paperclip, Undo2, Redo2, Loader2, ScanText, Eraser,
 } from 'lucide-react'
 import { uploadFile } from '../../lib/api'
 import { parseEmbed, EMBED_SERVICES } from '../../lib/embeds'
@@ -24,6 +26,8 @@ export function RichEditor({ value, onChange, placeholder }) {
   const [dialog, setDialog] = useState(null) // 'link' | 'upload' (media dialog tabs) | 'hyperlink'
   const [busy, setBusy] = useState(0) // uploads in progress (paste / drop / picture button)
   const [error, setError] = useState('')
+  const [pick, setPick] = useState('#815229') // exact colour (picker / hex code)
+  const [hex, setHex] = useState('#815229')
   const imageInput = useRef(null)
   const editorRef = useRef(null)
 
@@ -41,6 +45,7 @@ export function RichEditor({ value, onChange, placeholder }) {
     extensions: [
       StarterKit.configure({ heading: { levels: [2, 3] } }),
       Underline,
+      TextColor,
       Link.configure({ openOnClick: false, autolink: true, HTMLAttributes: { rel: 'noopener noreferrer' } }),
       Image.configure({ HTMLAttributes: { loading: 'lazy' } }),
       TextAlign.configure({ types: ['heading', 'paragraph'], alignments: ['left', 'center'] }),
@@ -137,6 +142,21 @@ export function RichEditor({ value, onChange, placeholder }) {
             ))}
           </div>
         ))}
+        <div role="group" aria-label="Text colour" className="flex flex-wrap items-center gap-1 pl-1">
+          {TEXT_COLORS.map((c) => (
+            <button key={c.key} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => editor.chain().focus().setTextColor(c.key).run()}
+              title={`Text colour: ${c.label} (${c.hex})`} aria-label={`Text colour ${c.label}`} aria-pressed={editor.isActive('textColor', { color: c.key }) || undefined}
+              className={`h-6 w-6 rounded-full ring-1 transition hover:scale-110 ${editor.isActive('textColor', { color: c.key }) ? 'ring-2 ring-forest-700 ring-offset-1' : 'ring-forest-900/25'}`} style={{ background: c.hex }} />
+          ))}
+          <input type="color" value={pick} onChange={(e) => { setPick(e.target.value); setHex(e.target.value) }} aria-label="Pick an exact text colour" title="Pick an exact colour"
+            className="ml-1 h-7 w-8 cursor-pointer rounded border border-forest-900/20 bg-white p-0" />
+          <input value={hex} onChange={(e) => { const v = e.target.value.trim(); setHex(v); if (isHex(v)) setPick(v.toLowerCase()) }} aria-label="Exact text colour as hex code" placeholder="#815229" maxLength={7}
+            className={`w-20 rounded border px-1.5 py-1 font-mono text-[11px] ${isHex(hex) ? 'border-forest-900/20' : 'border-red-400'}`} />
+          <button type="button" onMouseDown={(e) => e.preventDefault()} disabled={!isHex(hex)} onClick={() => editor.chain().focus().setTextColor(hex.toLowerCase()).run()}
+            className="rounded border border-forest-900/20 px-2 py-1 text-xs font-semibold text-ink-700 hover:bg-forest-100 disabled:opacity-40">Apply</button>
+          <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => editor.chain().focus().unsetTextColor().run()} title="Remove text colour" aria-label="Remove text colour"
+            className="grid h-9 w-9 place-items-center rounded-lg text-ink-700 hover:bg-forest-100"><Eraser className="h-4 w-4" /></button>
+        </div>
         {busy > 0 && <span className="ml-auto inline-flex items-center gap-1.5 px-2 text-xs font-semibold text-forest-700"><Loader2 className="h-3.5 w-3.5 animate-spin" />Uploading…</span>}
         <input ref={imageInput} type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple className="hidden"
           onChange={(e) => { uploadAll([...e.target.files]); e.target.value = '' }} />

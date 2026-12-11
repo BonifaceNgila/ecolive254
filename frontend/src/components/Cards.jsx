@@ -4,6 +4,7 @@ import { Icon } from '../lib/icons'
 import { formatDate, categoryLabel } from '../lib/format'
 import { Img } from './ui'
 import { parseEmbed } from '../lib/embeds'
+import { ct } from '../lib/colorText'
 
 const num = (i) => String(i + 1).padStart(2, '0')
 
@@ -16,8 +17,8 @@ export function ProgramCard({ p, index = 0 }) {
       <span className="absolute left-5 top-5 grid h-11 w-11 place-items-center rounded-full bg-paper/90 text-forest-700 backdrop-blur"><Icon name={p.icon} className="h-5 w-5" /></span>
       <span className="absolute inset-x-0 bottom-0 p-6">
         <span className="font-caps text-sm font-extrabold text-coast-600">{num(index)}</span>
-        <span className="mt-1 block font-display text-2xl font-semibold leading-tight text-white">{p.title}</span>
-        <span className="mt-3 line-clamp-2 block text-sm text-white/75">{p.summary}</span>
+        <span className="mt-1 block font-display text-2xl font-semibold leading-tight text-white">{ct(p.title)}</span>
+        <span className="mt-3 line-clamp-2 block text-sm text-white/75">{ct(p.summary)}</span>
         <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-white">
           Explore <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </span>
@@ -43,8 +44,8 @@ export function PostCard({ post }) {
       <p className="mt-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-coast-600">
         {categoryLabel(post.category)}<span className="h-px w-6 bg-current opacity-40" aria-hidden="true" /><span className="text-ink-500">{formatDate(post.published_at)}</span>
       </p>
-      <h3 className="mt-3 font-display text-xl font-semibold leading-snug transition group-hover:text-forest-600">{post.title}</h3>
-      <p className="mt-2 line-clamp-2 text-sm text-ink-500">{post.excerpt}</p>
+      <h3 className="mt-3 font-display text-xl font-semibold leading-snug transition group-hover:text-forest-600">{ct(post.title)}</h3>
+      <p className="mt-2 line-clamp-2 text-sm text-ink-500">{ct(post.excerpt)}</p>
     </Link>
   )
 }
@@ -58,7 +59,7 @@ export function PostRow({ post }) {
       </span>
       <span>
         <span className="text-xs font-bold uppercase tracking-[0.18em] text-coast-600">{formatDate(post.published_at)}</span>
-        <span className="mt-1 block font-display text-lg font-semibold leading-snug text-forest-950 transition group-hover:text-forest-600">{post.title}</span>
+        <span className="mt-1 block font-display text-lg font-semibold leading-snug text-forest-950 transition group-hover:text-forest-600">{ct(post.title)}</span>
       </span>
       <ArrowUpRight className="h-5 w-5 text-forest-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
     </Link>

@@ -9,7 +9,7 @@ import { Loading, Wordmark, LOGO_MARK, logoFallback } from '../components/ui'
 
 const DEFAULT_LOGO = LOGO_MARK
 
-/** Same lockup as the public site: leaf-and-wave mark + "EcoLive 254" wordmark. */
+/** Same lockup as the public site: leaf-and-wave mark + "Ecolive Kenya" wordmark. */
 function BrandMark({ light = false, sub = 'Website · CMS', size = 'h-10 w-10' }) {
   const { site } = useSite()
   return (
@@ -48,7 +48,7 @@ export default function AdminApp() {
   const [user, setUser] = useState(undefined)
 
   useEffect(() => {
-    document.title = 'Admin | EcoLive 254'
+    document.title = 'Admin | Ecolive Kenya'
     // Only forget the token when the server says it's invalid, not when the site is briefly unavailable.
     // Always ask: the session may live only in the HttpOnly cookie (e.g. if browser storage is blocked).
     api('auth/me').then(setUser).catch((e) => { if (e.status === 401) auth.set(null); setUser(null) })
@@ -90,7 +90,7 @@ function Login({ onLogin }) {
         <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-forest-600 via-forest-500 to-brand-500" aria-hidden="true" />
         <BrandMark sub="Kenya" size="h-12 w-12" />
         <h1 className="mt-8 text-2xl font-bold">Website admin</h1>
-        <p className="mt-1 text-sm text-ink-500">Sign in to manage the EcoLive 254 website.</p>
+        <p className="mt-1 text-sm text-ink-500">Sign in to manage the Ecolive Kenya website.</p>
         <div className="mt-8 space-y-4">
           <div>
             <label className="label" htmlFor="login-email">Email</label>

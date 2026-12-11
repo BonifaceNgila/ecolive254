@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useSite } from '../lib/site'
 import { Loading, PageHero, Paragraphs, useTitle } from '../components/ui'
 import { HelpLines } from '../components/Support'
+import { ct, plain } from '../lib/colorText'
 
 const PAGES = {
   privacy: { title: 'Privacy Policy', eyebrow: 'Your information', text: 'How we collect, use and protect your personal information.' },
@@ -12,8 +13,8 @@ const PAGES = {
 function Section({ text }) {
   return text.split(/\n{2,}/).filter(Boolean).map((p, i) => {
     const m = p.match(/^([A-Z][A-Za-z' -]{2,50})\.\s+(.+)$/s)
-    if (!m || m[1].trim().split(/\s+/).length > 6) return <p key={i}>{p}</p>
-    return <div key={i}><h2 className="!mb-2 !mt-8 text-xl">{m[1]}</h2><Paragraphs text={m[2]} /></div>
+    if (!m || m[1].trim().split(/\s+/).length > 6) return <p key={i}>{ct(p)}</p>
+    return <div key={i}><h2 className="!mb-2 !mt-8 text-xl">{ct(m[1])}</h2><Paragraphs text={m[2]} /></div>
   })
 }
 
@@ -25,7 +26,7 @@ export default function PolicyPage({ kind }) {
   const updated = policies.updated ? new Date(`${policies.updated}T00:00:00`) : null
   return (
     <>
-      <PageHero eyebrow={page.eyebrow} title={page.title} text={page.text} />
+      <PageHero eyebrow={page.eyebrow} title={plain(page.title)} text={page.text} />
       <section className="pb-24">
         <div className="container-x max-w-3xl">
           {!loaded ? <Loading className="py-10" /> : text ? (

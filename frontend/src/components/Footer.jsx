@@ -5,6 +5,7 @@ import { telLink, waLink } from '../lib/format'
 import { Logo } from './ui'
 import { NAV } from './Header'
 import { NewsletterForm } from './Support'
+import { ct } from '../lib/colorText'
 
 const SOCIAL_ICONS = { facebook: Facebook, instagram: Instagram, x: Twitter, youtube: Youtube, linkedin: Linkedin, tiktok: Music2 }
 
@@ -28,7 +29,7 @@ export default function Footer() {
       <div className="container-x relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1.1fr]">
         <div>
           <Logo site={site} light />
-          <p className="mt-6 max-w-sm text-sm leading-relaxed">{site.tagline}</p>
+          <p className="mt-6 max-w-sm text-sm leading-relaxed">{ct(site.tagline)}</p>
           {socials.length > 0 && (
             <div className="mt-6 flex gap-2">
               {socials.map(([k, url]) => {
@@ -52,11 +53,11 @@ export default function Footer() {
         <div>
           <p className="kicker !text-sun-400">Find us</p>
           <ul className="mt-5 space-y-3 text-sm">
-            {site.address && <li>{site.address}</li>}
+            {site.address && <li>{ct(site.address)}</li>}
             {site.phone && <li><a href={telLink(site.phone)} className="font-semibold text-white hover:text-sun-400">{site.phone}</a></li>}
             {site.email && <li><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></li>}
             {site.whatsapp && <li><a href={waLink(site.whatsapp)} target="_blank" rel="noreferrer" className="hover:text-white">Chat on WhatsApp</a></li>}
-            {site.hours && <li className="text-white/50">{site.hours}</li>}
+            {site.hours && <li className="text-white/50">{ct(site.hours)}</li>}
           </ul>
         </div>
         <div>
@@ -68,12 +69,12 @@ export default function Footer() {
 
       {/* Oversized wordmark */}
       <div className="container-x relative select-none" aria-hidden="true">
-        <p className="whitespace-nowrap text-center font-sans text-[17vw] font-extrabold uppercase leading-[0.8] tracking-tighter text-white/[0.05] lg:text-[13.5rem]">Eco-Live</p>
+        <p className="whitespace-nowrap text-center font-sans text-[17vw] font-extrabold uppercase leading-[0.8] tracking-tighter text-white/[0.05] lg:text-[13.5rem]">Ecolive</p>
       </div>
 
       <div className="relative border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-6 text-xs sm:flex-row">
-          <p>© {new Date().getFullYear()} {site.name || 'EcoLive 254'} · Kenya</p>
+          <p>© {new Date().getFullYear()} {site.name || 'Ecolive Kenya'} · Kenya</p>
           {help.length > 0 && (
             <p className="text-center">Need help now? {help.slice(0, 2).map((l, i) => <span key={l.number}>{i ? ' · ' : ''}{l.name} <a href={telLink(l.number)} className="font-semibold text-white hover:text-sun-400">{l.number}</a></span>)}</p>
           )}

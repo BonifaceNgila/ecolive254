@@ -5,7 +5,10 @@ import { api } from '../lib/api'
 import { useSite } from '../lib/site'
 import { Loading } from '../components/ui'
 import { ICONS, Icon } from '../lib/icons'
-import { Field, ImageField, Toggle } from './fields'
+import { ColorText, Field, ImageField, Toggle } from './fields'
+
+// Fields that hold links, contact details or payment numbers: no colour formatting (it would break them).
+const NO_COLOR = new Set(['email', 'phone', 'whatsapp', 'map_embed', 'cta_link', 'mpesa_paybill', 'mpesa_account', 'mpesa_till'])
 
 const TABS = [
   { key: 'site', label: 'Organisation & Contacts' },
@@ -31,8 +34,8 @@ export default function SettingsPage() {
   const sec = data[tab] ?? (tab === 'stats' ? [] : {})
   const setSec = (value) => setData({ ...data, [tab]: value })
   const setKey = (k) => (v) => setSec({ ...sec, [k]: v })
-  const text = (k, label, hint) => <Field label={label} hint={hint}><input className="input" value={sec[k] || ''} onChange={(e) => setKey(k)(e.target.value)} /></Field>
-  const area = (k, label, hint, rows = 4) => <Field label={label} hint={hint}><textarea className="input" rows={rows} value={sec[k] || ''} onChange={(e) => setKey(k)(e.target.value)} /></Field>
+  const text = (k, label, hint) => <Field label={label} hint={hint}>{NO_COLOR.has(k) ? <input className="input" value={sec[k] || ''} onChange={(e) => setKey(k)(e.target.value)} /> : <ColorText value={sec[k]} onChange={setKey(k)} />}</Field>
+  const area = (k, label, hint, rows = 4) => <Field label={label} hint={hint}>{NO_COLOR.has(k) ? <textarea className="input" rows={rows} value={sec[k] || ''} onChange={(e) => setKey(k)(e.target.value)} /> : <ColorText multiline rows={rows} value={sec[k]} onChange={setKey(k)} />}</Field>
 
   async function save() {
     setSaving(true)
@@ -108,8 +111,8 @@ export default function SettingsPage() {
             <p className="text-sm text-ink-500">These numbers appear in the band under the homepage banner and on the About page.</p>
             {sec.map((s, i) => (
               <div key={i} className="flex items-end gap-3">
-                <Field label="Number"><input className="input w-32" value={s.value} onChange={(e) => setSec(sec.map((x, j) => (j === i ? { ...x, value: e.target.value } : x)))} /></Field>
-                <div className="flex-1"><Field label="Label"><input className="input" value={s.label} onChange={(e) => setSec(sec.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} /></Field></div>
+                <Field label="Number"><ColorText className="input w-32" value={s.value} onChange={(v) => setSec(sec.map((x, j) => (j === i ? { ...x, value: v } : x)))} /></Field>
+                <div className="flex-1"><Field label="Label"><ColorText value={s.label} onChange={(v) => setSec(sec.map((x, j) => (j === i ? { ...x, label: v } : x)))} /></Field></div>
                 <button type="button" onClick={() => setSec(sec.filter((_, j) => j !== i))} className="mb-1 rounded-lg p-3 text-red-600 hover:bg-red-50" title="Remove"><Trash2 className="h-4 w-4" /></button>
               </div>
             ))}
@@ -141,8 +144,8 @@ export default function SettingsPage() {
                       {Object.keys(ICONS).map((n) => <option key={n} value={n}>{n}</option>)}
                     </select>
                   </div>
-                  <input className="input" placeholder="Title" value={p.title || ''} onChange={(e) => setPillar('title', e.target.value)} />
-                  <input className="input" placeholder="Description" value={p.text || ''} onChange={(e) => setPillar('text', e.target.value)} />
+                  <ColorText placeholder="Title" aria-label="Title" value={p.title} onChange={(v) => setPillar('title', v)} />
+                  <ColorText placeholder="Description" aria-label="Description" value={p.text} onChange={(v) => setPillar('text', v)} />
                   <button type="button" onClick={() => setKey('pillars')(sec.pillars.filter((_, j) => j !== i))} className="rounded-lg p-3 text-red-600 hover:bg-red-50" title="Remove"><Trash2 className="h-4 w-4" /></button>
                 </div>
               )
@@ -168,8 +171,8 @@ export default function SettingsPage() {
             <h3 className="pt-2 text-lg font-semibold">Core values</h3>
             {(sec.values || []).map((v, i) => (
               <div key={i} className="grid gap-3 rounded-xl bg-forest-50/50 p-4 md:grid-cols-[200px_1fr_auto]">
-                <input className="input" placeholder="Value" value={v.title} onChange={(e) => setKey('values')(sec.values.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)))} />
-                <input className="input" placeholder="Description" value={v.text} onChange={(e) => setKey('values')(sec.values.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)))} />
+                <ColorText placeholder="Value" aria-label="Value" value={v.title} onChange={(val) => setKey('values')(sec.values.map((x, j) => (j === i ? { ...x, title: val } : x)))} />
+                <ColorText placeholder="Description" aria-label="Description" value={v.text} onChange={(val) => setKey('values')(sec.values.map((x, j) => (j === i ? { ...x, text: val } : x)))} />
                 <button type="button" onClick={() => setKey('values')(sec.values.filter((_, j) => j !== i))} className="rounded-lg p-3 text-red-600 hover:bg-red-50" title="Remove"><Trash2 className="h-4 w-4" /></button>
               </div>
             ))}
@@ -221,7 +224,7 @@ export default function SettingsPage() {
             <p className="text-sm text-ink-500">
               Shown on the <Link to="/privacy" target="_blank" className="font-semibold text-brand-600">Privacy</Link> and <Link to="/safeguarding" target="_blank" className="font-semibold text-brand-600">Safeguarding</Link> pages, linked in the footer.
               Leave an empty line between paragraphs. A paragraph that starts with a short phrase and a full stop (e.g. “Your rights. You have…”) shows that phrase as a heading.
-              The starter text is a template: please have it reviewed so it matches how EcoLive 254 actually works.
+              The starter text is a template: please have it reviewed so it matches how Ecolive Kenya actually works.
             </p>
             {area('privacy', 'Privacy policy', null, 14)}
             {area('safeguarding', 'Safeguarding statement', null, 12)}

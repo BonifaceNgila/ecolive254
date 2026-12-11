@@ -6,6 +6,7 @@
 import DOMPurify from 'dompurify'
 import { parseEmbed, fileSize, fileType } from './embeds'
 import { EMBED_ALLOW, embedBoxStyle } from '../components/Embed'
+import { colorTagsToHtml, applyColorSpans } from './colorText'
 
 const OWN_UPLOAD = /^\/api\/uploads\//
 
@@ -42,8 +43,9 @@ function fileCard(a) {
 const textToHtml = (t) => t.split(/\n{2,}/).map((p) => `<p>${p.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]).replace(/\n/g, '<br>')}</p>`).join('')
 
 export function renderRichText(html) {
-  const source = String(html || '')
-  const body = DOMPurify.sanitize(/<[a-z][\s\S]*>/i.test(source) ? source : textToHtml(source), {
+  const raw = String(html || '')
+  // [brown]…[/brown] / [color=#hex]…[/color] typed in the text become coloured spans (then sanitised like everything else)
+  const body = DOMPurify.sanitize(colorTagsToHtml(/<[a-z][\s\S]*>/i.test(raw) ? raw : textToHtml(raw)), {
     RETURN_DOM: true,
     FORBID_TAGS: ['style', 'form', 'input', 'button', 'iframe', 'object', 'embed', 'svg', 'math'],
     FORBID_ATTR: ['style'],
@@ -71,6 +73,7 @@ export function renderRichText(html) {
       a.setAttribute('rel', 'noopener noreferrer')
     }
   })
+  applyColorSpans(body) // exact colours: only valid hex codes, set through the DOM
   body.querySelectorAll('img').forEach((img) => { img.setAttribute('loading', 'lazy'); if (!img.hasAttribute('alt')) img.setAttribute('alt', '') })
   return body.innerHTML
 }

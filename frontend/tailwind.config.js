@@ -6,7 +6,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // EcoLive 254 corporate colours: GREEN #315d34, BROWN #815229 and WHITE only (from the Eco-Live newsletter).
+        // Ecolive Kenya corporate colours: GREEN #315d34, BROWN #815229 and WHITE only (from the Ecolive newsletter).
         // Every scale below collapses onto those three, so any class used anywhere stays on-brand:
         //   #315d34 green: text, headings, buttons, dark bands      #2a502d darker green: hover only
         //   #815229 brown: labels, quotes, secondary text          #6a4322 darker brown: hover only

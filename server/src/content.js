@@ -1,6 +1,6 @@
-// Starting content for EcoLive 254 (Kenya), taken from the organisation's public Facebook page
+// Starting content for Ecolive Kenya (Kenya), taken from the organisation's public Facebook page
 // (facebook.com/EcoLive254): its Intro, contact details, posts and photos (Jan–May 2026, plus earlier photos),
-// the X profile (x.com/EcoliveKenya) and the Eco-Live newsletter (founder's word, 366 Tree Challenge, core values, logo meaning).
+// the X profile (x.com/EcoliveKenya) and the Ecolive newsletter (founder's word, 366 Tree Challenge, core values, logo meaning).
 // Everything here can be edited later in the admin dashboard.
 // Photos are stored in MySQL (seeded from server/seed/images) and served from /api/uploads/ecolive/<name>.
 // Still to fill in (Pages & Settings): WhatsApp number check, office hours, M-Pesa / bank details.
@@ -8,8 +8,8 @@ const IMG = '/api/uploads/ecolive'
 
 export const settings = {
   site: {
-    name: 'EcoLive 254',
-    short_name: 'EcoLive',
+    name: 'Ecolive Kenya',
+    short_name: 'Ecolive',
     tagline: 'Dedicated to ending the poverty cycle among Kenya’s marginalised and rural communities through nature-based solutions and climate-smart agriculture.',
     logo: `${IMG}/logo.png`,
     email: 'ecolive.in@gmail.com',
@@ -26,7 +26,7 @@ export const settings = {
   hero: {
     eyebrow: 'Environmental conservation · Kenya',
     title: 'From hilltop forests to coastal mangroves, everything is connected.',
-    subtitle: 'EcoLive 254 works hand-in-hand with rural communities in Kenya’s arid and semi-arid lands to break the poverty cycle through Nature-Based Solutions and Climate-Smart Agriculture.',
+    subtitle: 'Ecolive Kenya works hand-in-hand with rural communities in Kenya’s arid and semi-arid lands to break the poverty cycle through Nature-Based Solutions and Climate-Smart Agriculture.',
     image: `${IMG}/school-planting-wide.jpg`,
     primary_cta: 'Get Involved',
     secondary_cta: 'What We Do',
@@ -38,9 +38,9 @@ export const settings = {
     { value: '44', label: 'Community members trained in tree nursery management' },
   ],
   about: {
-    intro: 'EcoLive 254 is a result-driven non-profit organisation dedicated to breaking the poverty cycle in Kenya by addressing the climate crisis through Nature-Based Solutions (NbS) and Climate-Smart Agriculture (CSA). We work with rural and marginalised communities in the arid and semi-arid areas (ASALs) of Kenya.',
+    intro: 'Ecolive Kenya is a result-driven non-profit organisation dedicated to breaking the poverty cycle in Kenya by addressing the climate crisis through Nature-Based Solutions (NbS) and Climate-Smart Agriculture (CSA). We work with rural and marginalised communities in the arid and semi-arid areas (ASALs) of Kenya.',
     story: [
-      'At EcoLive, green isn’t just our brand colour; it is our way of life. Our identity is rooted in the belief that human livelihoods and environmental health are inextricably linked. We don’t just protect nature for its own sake; we protect it to improve the lives of the people who depend on it most.',
+      'At Ecolive, green isn’t just our brand colour; it is our way of life. Our identity is rooted in the belief that human livelihoods and environmental health are inextricably linked. We don’t just protect nature for its own sake; we protect it to improve the lives of the people who depend on it most.',
       'Our core strategy is Source-to-Sea (S2S). We recognise that the health of our hilltop forests and inland farmlands directly dictates the health of our rivers and coastal mangrove ecosystems. By managing entire watersheds as single functional units, we ensure that every action on land protects our future at sea.',
       'That is why our work covers the whole chain: training communities in tree nursery management and linking them to markets, raising indigenous fruit tree seedlings with youth groups, planting trees with schools and farmers, supporting kitchen gardens for food security, and speaking up for climate justice and for forests under threat.',
       'We work alongside the Kenya Forest Service, county governments, community forest associations, schools and fellow conservation groups, and we partner with government, NGOs and the private sector to bring the right expertise to every community.',
@@ -92,7 +92,7 @@ export const programs = [
     summary: 'Youth groups raise indigenous fruit tree seedlings: hardy against climate change, good for food security and income.',
     image: `${IMG}/fihoni-nursery-1.jpg`,
     body: p(
-      'From tiny seeds to a greener tomorrow. EcoLive 254 supports resilient youth groups, like the young people of Fihoni in Kwale, who have worked tirelessly to establish their own tree nursery.',
+      'From tiny seeds to a greener tomorrow. Ecolive Kenya supports resilient youth groups, like the young people of Fihoni in Kwale, who have worked tirelessly to establish their own tree nursery.',
       'The groups make a conscious, strategic choice: indigenous fruit trees. These species are part of our heritage, are naturally hardy and are better equipped to withstand the unpredictable effects of climate change.',
       'Through our training on tree nursery establishment and management, 24 women, 12 youths and 8 men have become experts in nurturing life from the ground up. And we don’t stop at the nursery gate: we link these local producers directly to markets, so that their hard work turns into real economic empowerment and financial stability.',
       'Buying seedlings from these nurseries means joining the global force for climate action, supporting local community empowerment, and investing in long-term food security and resilience.',
@@ -152,22 +152,22 @@ export const posts = [
   {
     title: 'A word from our founder: advancing climate justice in Kenya',
     slug: 'a-word-from-our-founder', category: 'news', published_at: '2026-12-10 09:00:00', published: 1,
-    image: `${IMG}/boat-team.jpg`, author: 'EcoLive 254 Team',
+    image: `${IMG}/boat-team.jpg`, author: 'Ecolive Kenya Team',
     excerpt: '“True environmental sustainability is inseparable from social justice. We are not just planting trees; we are nurturing a movement.”',
     body: p(
-      '<img src="/api/uploads/ecolive/founder.jpg" alt="The founder of EcoLive 254" width="320">',
-      '“True environmental sustainability is inseparable from social justice. At Ecolive254, we are not just planting trees; we are nurturing a movement where every community has a voice in the governance of their natural resources.”',
+      '<img src="/api/uploads/ecolive/founder.jpg" alt="The founder of Ecolive Kenya" width="320">',
+      '“True environmental sustainability is inseparable from social justice. At Ecolive Kenya, we are not just planting trees; we are nurturing a movement where every community has a voice in the governance of their natural resources.”',
       '“We’ve intensified our advocacy for climate justice. From our latest engagements, we are pushing for policies that protect the most vulnerable populations in Kenya from the triple planetary crisis: climate change, biodiversity loss and pollution. We believe that a Just Transition must prioritise smallholder farmers and marginalised groups.”',
-      'From the Eco-Live newsletter.',
+      'From the Ecolive newsletter.',
     ),
   },
   {
     title: 'Redefining empowerment through self-esteem',
     slug: 'redefining-empowerment-through-self-esteem', category: 'story', published_at: '2026-12-10 08:30:00', published: 1,
-    image: `${IMG}/community-meeting-1.jpg`, author: 'EcoLive 254 Team',
+    image: `${IMG}/community-meeting-1.jpg`, author: 'Ecolive Kenya Team',
     excerpt: 'Empowerment is not always tied to money. Sometimes it is a friendly visit, encouragement, or simply asking, “How are you doing?”',
     body: p(
-      'At Ecolive254, we recognise that true sustainability begins with the human spirit. Our latest community outreach showed that empowerment is not always tied to financial transactions; often, it is rooted in encouragement, a friendly visit, or the simple act of asking, “How are you doing?”',
+      'At Ecolive Kenya, we recognise that true sustainability begins with the human spirit. Our latest community outreach showed that empowerment is not always tied to financial transactions; often, it is rooted in encouragement, a friendly visit, or the simple act of asking, “How are you doing?”',
       '<strong>Breaking the barrier of belief.</strong> Our team supported a women’s group (29 women, 10 youths and 9 men) that had operated for six months without formal registration, not because of a lack of funds, but a lack of confidence.',
       'By encouraging them to engage the registration authorities themselves, and reinforcing their belief in their own capability, we inspired a powerful mindset shift. The group successfully secured its official registration certificate and is now formally recognised: a significant step in its empowerment and independence.',
     ),
@@ -175,7 +175,7 @@ export const posts = [
   {
     title: 'Spoken words: Nature’s embrace',
     slug: 'spoken-words-natures-embrace', category: 'story', published_at: '2026-12-10 08:00:00', published: 1,
-    image: `${IMG}/orange-harvest.jpg`, author: 'EcoLive 254 Team',
+    image: `${IMG}/orange-harvest.jpg`, author: 'Ecolive Kenya Team',
     excerpt: 'A poem from the field: “Come join us, help restore and conserve, it’s our purpose, a gift we must preserve.”',
     body: [
       'I planted my trees with love and care,<br>In my heart, for my beautiful women here.<br>Orange trees, early kinds, bright and new,<br>Valencia, Pixie, Washington Navel too.<br>With patience and honesty, we help them grow,<br>Watching them flourish, in a vibrant show.',
@@ -186,7 +186,7 @@ export const posts = [
   {
     title: 'Wetlands and traditional knowledge: World Wetlands Day 2026',
     slug: 'world-wetlands-day-2026', category: 'event', published_at: '2026-02-04 10:00:00', published: 1,
-    image: `${IMG}/s2s-workshop-1.jpg`, author: 'EcoLive 254 Team',
+    image: `${IMG}/s2s-workshop-1.jpg`, author: 'Ecolive Kenya Team',
     excerpt: 'Wetlands are more than ecosystems; they are our heritage. For World Wetlands Day we joined a dialogue on protecting them.',
     body: p(
       'Wetlands are the heartbeat of our coast.',
@@ -197,7 +197,7 @@ export const posts = [
   {
     title: 'From nurseries to markets: roots of change',
     slug: 'from-nurseries-to-markets', category: 'story', published_at: '2026-01-23 10:00:00', published: 1,
-    image: `${IMG}/seedlings-4.jpg`, author: 'EcoLive 254 Team',
+    image: `${IMG}/seedlings-4.jpg`, author: 'Ecolive Kenya Team',
     excerpt: 'We trained 44 community members in tree nursery management, then linked their nurseries directly to markets.',
     body: p(
       'We’re on the ground training communities in tree nursery management. But it’s not just about growing trees; it’s about growing incomes.',
@@ -208,7 +208,7 @@ export const posts = [
   {
     title: 'The 366 Tree Challenge: small habits, big impact',
     slug: '366-tree-challenge', category: 'news', published_at: '2026-01-29 10:00:00', published: 1,
-    image: `${IMG}/tree-challenge-planting.jpg`, author: 'EcoLive 254 Team',
+    image: `${IMG}/tree-challenge-planting.jpg`, author: 'Ecolive Kenya Team',
     excerpt: 'Ready to make 2026 your greenest year yet? Plant one tree a day: 366 trees a year.',
     body: p(
       'Ready to make 2026 your greenest year yet? Our 366 Tree Challenge is live, encouraging everyone to plant one tree per day.',
@@ -221,7 +221,7 @@ export const posts = [
   {
     title: 'Planting with the rains: one tree each for a greener world',
     slug: 'planting-with-the-rains-may-2026', category: 'event', published_at: '2026-05-08 11:26:00', published: 1,
-    image: `${IMG}/school-planting-3.jpg`, author: 'EcoLive 254 Team',
+    image: `${IMG}/school-planting-3.jpg`, author: 'Ecolive Kenya Team',
     excerpt: 'Let’s take advantage of the ongoing rains. Each person planting one tree builds a greener and healthier world.',
     body: p(
       'Let’s take advantage of the ongoing rains. Each person planting one tree builds a greener and healthier world.',
@@ -231,37 +231,37 @@ export const posts = [
   {
     title: 'Celebrating Nature: Mother Earth Day',
     slug: 'mother-earth-day-2026', category: 'news', published_at: '2026-04-22 13:49:00', published: 1,
-    image: `${IMG}/seedlings-3.jpg`, author: 'EcoLive 254 Team',
+    image: `${IMG}/seedlings-3.jpg`, author: 'Ecolive Kenya Team',
     excerpt: 'Our planet is not just our home; it is a complex, living system that sustains all life.',
     body: p(
       'Our planet is not just our home; it is a complex, living system that sustains all life.',
       'From the lush canopy of the forests to the intricate biodiversity of our wetlands, every part of our ecosystem plays a vital role in keeping our world balanced, resilient, and thriving.',
       'Whether it is through protecting indigenous fruit trees that stand strong against climate change, or restoring critical habitats, every action counts.',
       'Today, we invite you to take a moment to reflect on the natural beauty and resources in your own community and commit to one small change.',
-      'At EcoLive 254, we are committed to being stewards of the earth, working hand-in-hand with communities to ensure a greener, more sustainable tomorrow.',
+      'At Ecolive Kenya, we are committed to being stewards of the earth, working hand-in-hand with communities to ensure a greener, more sustainable tomorrow.',
     ),
   },
   {
     title: 'Protecting Mrima Forest',
     slug: 'protecting-mrima-forest', category: 'news', published_at: '2026-04-20 15:27:00', published: 1,
-    image: `${IMG}/mangrove-planting-2.jpg`, author: 'EcoLive 254 Team',
+    image: `${IMG}/mangrove-planting-2.jpg`, author: 'Ecolive Kenya Team',
     excerpt: 'Everything is connected: the proposed mining in Mrima Forest threatens the whole ecosystem that sustains our coastal communities.',
     body: p(
-      'At the heart of EcoLive 254’s work lies a simple but vital truth: everything is connected. We operate under a holistic Source-to-Sea (S2S) approach, recognising that the health of our hilltop forests and inland farmlands directly dictates the health of our rivers and coastal mangrove ecosystems.',
+      'At the heart of Ecolive Kenya’s work lies a simple but vital truth: everything is connected. We operate under a holistic Source-to-Sea (S2S) approach, recognising that the health of our hilltop forests and inland farmlands directly dictates the health of our rivers and coastal mangrove ecosystems.',
       'Mrima Forest can be seen directly from the Majoreni mangrove forests. This visual connection is living evidence that environmental decisions cannot be made in isolation. The proposed mining activities in Mrima Forest threaten far more than just the forest’s internal diversity; they pose a direct risk to the entire interconnected ecosystem that sustains our coastal communities.',
       'Mrima Forest is a critical biodiversity hotspot that we cannot afford to lose.',
-      'Join EcoLive 254 in advocating for land-use practices that respect these fragile, interconnected links and promote community development.',
+      'Join Ecolive Kenya in advocating for land-use practices that respect these fragile, interconnected links and promote community development.',
     ),
   },
   {
     title: 'Celebrating the International Day of Forests 2026 at Shimba Hills',
     slug: 'international-day-of-forests-2026', category: 'event', published_at: '2026-03-22 18:41:00', published: 1,
-    image: `${IMG}/idf-shimba-1.jpg`, author: 'EcoLive 254 Team',
+    image: `${IMG}/idf-shimba-1.jpg`, author: 'Ecolive Kenya Team',
     excerpt: 'We joined the world in marking the International Day of Forests under the theme “Forests and Economies” at Shimba Hills, Kwale County.',
     body: p(
       'We joined the world in marking the International Day of Forests under the theme “Forests and Economies.”',
       'In Kwale County, the celebrations were held at Shimba Hills, bringing together communities, conservation partners and stakeholders in an event organised by the Kenya Forest Service alongside key collaborators.',
-      'At EcoLive 254, we recognise that forests are more than just natural landscapes; they are powerful economic engines. From supporting livelihoods and creating green jobs to sustaining biodiversity and enhancing climate resilience, forests play a vital role in both local and global economies.',
+      'At Ecolive Kenya, we recognise that forests are more than just natural landscapes; they are powerful economic engines. From supporting livelihoods and creating green jobs to sustaining biodiversity and enhancing climate resilience, forests play a vital role in both local and global economies.',
       'As we reflect on this important day, we reaffirm our commitment to promoting sustainable forest management, community-driven restoration and conservation initiatives that ensure forests continue to thrive for generations to come.',
       'Let’s protect our forests, because when forests thrive, economies and communities thrive too.',
     ) + `<p><img src="${IMG}/idf-shimba-3.jpg" alt="Speaker at the International Day of Forests event, Shimba Hills"></p><p><img src="${IMG}/idf-shimba-4.jpg" alt="Tree planting at the International Day of Forests event"></p>`,
@@ -269,7 +269,7 @@ export const posts = [
   {
     title: '30 Trees for a Greener Kenya',
     slug: '30-trees-for-a-greener-kenya', category: 'news', published_at: '2026-03-14 18:50:00', published: 1,
-    image: `${IMG}/farmer-planting.jpg`, author: 'EcoLive 254 Team',
+    image: `${IMG}/farmer-planting.jpg`, author: 'Ecolive Kenya Team',
     excerpt: 'The rains are here, and so is our responsibility. Our goal: 30 trees per person, every year.',
     body: p(
       'The rains are here, and so is our responsibility. It’s not just a good deed: it’s our lawful obligation to protect our future.',
@@ -283,10 +283,10 @@ export const posts = [
   {
     title: 'A Journey Towards Restoration: the Fihoni youth tree nursery',
     slug: 'fihoni-youth-tree-nursery', category: 'story', published_at: '2026-03-01 20:06:00', published: 1,
-    image: `${IMG}/fihoni-nursery-2.jpg`, author: 'EcoLive 254 Team',
+    image: `${IMG}/fihoni-nursery-2.jpg`, author: 'Ecolive Kenya Team',
     excerpt: 'From tiny seeds to a greener tomorrow: the resilient youths of Fihoni, Kwale, have established a tree nursery of indigenous fruit trees.',
     body: p(
-      'From tiny seeds to a greener tomorrow! EcoLive 254 is incredibly proud of the resilient youths in Fihoni, Kwale, who have been working tirelessly to establish this tree nursery.',
+      'From tiny seeds to a greener tomorrow! Ecolive Kenya is incredibly proud of the resilient youths in Fihoni, Kwale, who have been working tirelessly to establish this tree nursery.',
       'In preparation for this rainy season, the group made a conscious, strategic choice: indigenous fruit trees. These species aren’t just a part of our heritage; they are naturally hardy and better equipped to withstand the unpredictable effects of climate change.',
       'The rains are finally here, and it’s time to get our hands in the soil! By purchasing a few seedlings for your land, you aren’t just planting a tree; you are:',
     ) + '<ul><li>Joining the global force for climate action.</li><li>Supporting local community empowerment.</li><li>Investing in long-term food security and resilience.</li></ul><p>Let’s grow together!</p>' +
@@ -337,7 +337,7 @@ export const gallery = [
   g('mangrove-planting-2', 'Restoring mangroves', 'Mangroves'),
   g('mangrove-planting-4', 'Mangrove restoration event with partners', 'Mangroves'),
   g('mangrove-planting-5', 'Celebrating with the community at the mangrove event', 'Mangroves'),
-  g('boat-team', 'The EcoLive 254 team on the water', 'Mangroves'),
+  g('boat-team', 'The Ecolive Kenya team on the water', 'Mangroves'),
   g('elder-tree-planting', 'Planting trees together with community elders', 'Tree Planting'),
   g('orange-harvest', 'Oranges from the trees our women planted', 'Fruit Trees'),
   g('mango-fruit', 'A ripe mango from the farm', 'Fruit Trees'),

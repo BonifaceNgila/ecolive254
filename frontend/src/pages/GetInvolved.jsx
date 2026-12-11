@@ -2,6 +2,7 @@ import { TreePine, Handshake, Sprout, Smartphone, Landmark } from 'lucide-react'
 import { useSite } from '../lib/site'
 import ContactForm from '../components/ContactForm'
 import { PageHero, Paragraphs, useTitle } from '../components/ui'
+import { ct } from '../lib/colorText'
 
 /** One way to help: numbered heading and list on the left, the form on a white leaf card on the right. */
 function Way({ id, num, icon: I, title, text, points, children, tint = '' }) {
@@ -60,7 +61,7 @@ export default function GetInvolved() {
               <span className="grid h-11 w-11 place-items-center rounded-full bg-coast-600 text-white"><Sprout className="h-5 w-5" aria-hidden="true" /></span>
             </p>
             <h2 className="display-lg mt-5 !text-white">Support the work</h2>
-            <p className="mt-5 text-lg leading-relaxed text-white/75">{involve.donate_text}</p>
+            <p className="mt-5 text-lg leading-relaxed text-white/75">{ct(involve.donate_text)}</p>
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             <div className="leaf bg-white/[0.06] p-8 ring-1 ring-white/15">

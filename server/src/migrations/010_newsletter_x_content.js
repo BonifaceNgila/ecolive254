@@ -1,4 +1,4 @@
-// Content from the Eco-Live newsletter and the X profile (x.com/EcoliveKenya), December 2026:
+// Content from the Ecolive newsletter and the X profile (x.com/EcoliveKenya), December 2026:
 // mission and values, the 366 Tree Challenge campaign, new stories, new photos and programme facts.
 // Fresh installs already get all of this from 002 (content.js). On existing sites this adds what is missing
 // and only replaces a field while it still holds the earlier starter text, so edits made in the CMS are kept.

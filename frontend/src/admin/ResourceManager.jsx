@@ -7,7 +7,10 @@ import { Icon } from '../lib/icons'
 import { categoryLabel, formatDate } from '../lib/format'
 import { Loading } from '../components/ui'
 import { RESOURCES } from './resources'
-import { EmbedField, Field, IconPicker, ImageField, RichEditor, Toggle } from './fields'
+import { ColorText, EmbedField, Field, IconPicker, ImageField, RichEditor, Toggle } from './fields'
+
+// Fields with no colour formatting: links, and album names (used to group the gallery).
+const NO_COLOR = new Set(['url', 'album'])
 import { HistoryPanel } from './AuditLog'
 import { ProgramCard, PostCard } from '../components/Cards'
 
@@ -321,7 +324,7 @@ function UserPicker({ label, hint, value, onChange }) {
 function renderField(f, value, onChange) {
   switch (f.type) {
     case 'textarea':
-      return <Field label={f.label} hint={f.hint}><textarea className="input min-h-[100px]" required={f.required} value={value || ''} onChange={(e) => onChange(e.target.value)} /></Field>
+      return <Field label={f.label} hint={f.hint}><ColorText multiline className="input min-h-[100px]" required={f.required} value={value} onChange={onChange} /></Field>
     case 'rich':
       return <div><span className="label">{f.label}</span><RichEditor value={value} onChange={onChange} /></div>
     case 'embed':
@@ -347,6 +350,7 @@ function renderField(f, value, onChange) {
         </Field>
       )
     default:
-      return <Field label={f.label} hint={f.hint}><input className="input" required={f.required} value={value || ''} onChange={(e) => onChange(e.target.value)} /></Field>
+      if (NO_COLOR.has(f.name)) return <Field label={f.label} hint={f.hint}><input className="input" required={f.required} value={value || ''} onChange={(e) => onChange(e.target.value)} /></Field>
+      return <Field label={f.label} hint={f.hint}><ColorText required={f.required} value={value} onChange={onChange} /></Field>
   }
 }

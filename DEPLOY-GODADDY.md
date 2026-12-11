@@ -1,4 +1,4 @@
-# Deploying the EcoLive 254 website to GoDaddy (cPanel + MySQL)
+# Deploying the Ecolive Kenya website to GoDaddy (cPanel + MySQL)
 
 The site is a single Node.js app. It serves the website and the CMS and keeps **everything in MySQL**: content, users, messages and uploaded images. Nothing is stored in files on the server, so backing up the database backs up the whole site.
 

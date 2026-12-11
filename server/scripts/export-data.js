@@ -37,7 +37,7 @@ const insert = (table, row) => `INSERT INTO \`${table}\` (${Object.keys(row).map
 
 function header(title, part) {
   return [
-    `-- EcoLive 254 website database: ${title}`,
+    `-- Ecolive Kenya website database: ${title}`,
     `-- Exported ${new Date().toISOString().slice(0, 16)}Z from "${config.mysql.database}". ${part}`,
     '-- Contains password hashes: keep private.',
     '',

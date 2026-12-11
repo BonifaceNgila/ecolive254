@@ -4,6 +4,7 @@ import { LifeBuoy, Phone, LogOut, Send, CheckCircle2 } from 'lucide-react'
 import { useSite } from '../lib/site'
 import { telLink } from '../lib/format'
 import { api } from '../lib/api'
+import { ct } from '../lib/colorText'
 
 /** "Need help now?" band with free helplines. Edited in CMS → Pages & Settings → Help & Safety. */
 export function HelpLines({ compact = false }) {
@@ -19,18 +20,18 @@ export function HelpLines({ compact = false }) {
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600"><LifeBuoy className="h-6 w-6" aria-hidden="true" /></span>
               <div>
                 <h2 id="help-now" className="text-xl font-bold">{support.title || 'Need help now?'}</h2>
-                {support.text && <p className="mt-1 text-sm text-ink-500">{support.text}</p>}
+                {support.text && <p className="mt-1 text-sm text-ink-500">{ct(support.text)}</p>}
               </div>
             </div>
             <ul className="grid flex-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {lines.map((l) => (
-                <li key={`${l.name}-${l.number}`}>
+                <li key={`${ct(l.name)}-${l.number}`}>
                   <a href={telLink(l.number)} className="flex h-full items-start gap-3 rounded-2xl bg-forest-50/70 p-4 transition hover:bg-brand-50">
                     <Phone className="mt-1 h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
                     <span>
-                      <span className="block text-sm font-semibold text-forest-900">{l.name}</span>
+                      <span className="block text-sm font-semibold text-forest-900">{ct(l.name)}</span>
                       <span className="block font-display text-2xl font-bold text-brand-600">{l.number}</span>
-                      {l.note && <span className="mt-0.5 block text-xs text-ink-500">{l.note}</span>}
+                      {l.note && <span className="mt-0.5 block text-xs text-ink-500">{ct(l.note)}</span>}
                     </span>
                   </a>
                 </li>

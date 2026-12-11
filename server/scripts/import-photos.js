@@ -177,7 +177,7 @@ if (withStories) {
     console.log(`${dryRun ? '[dry run] ' : ''}+ Story (draft) ${date}: ${title}${image ? '  [with photo]' : ''}`)
     if (!dryRun) {
       await run('INSERT INTO posts (title, slug, category, excerpt, body, image, author, published, published_at) VALUES (?,?,?,?,?,?,?,0,?)',
-        [title, slug, 'news', excerpt, body, image, 'EcoLive 254 Team', when.toISOString().slice(0, 19).replace('T', ' ')])
+        [title, slug, 'news', excerpt, body, image, 'Ecolive Kenya Team', when.toISOString().slice(0, 19).replace('T', ' ')])
     }
     storyStats.added++
   }

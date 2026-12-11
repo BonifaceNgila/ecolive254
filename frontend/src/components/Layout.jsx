@@ -32,7 +32,7 @@ export default function Layout() {
       <QuickExit />
       {site.whatsapp && (
         <a
-          href={waLink(site.whatsapp, 'Hello EcoLive 254!')}
+          href={waLink(site.whatsapp, 'Hello Ecolive Kenya!')}
           target="_blank"
           rel="noreferrer"
           aria-label="Chat on WhatsApp"
