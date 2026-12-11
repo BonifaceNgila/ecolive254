@@ -6,17 +6,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        // EcoLive 254 brand colours, matched to the Eco-Live newsletter:
-        // green #315d34 (forest-700: bands, body text), brown #815229 (coast-600: quotes, labels),
-        // black headings, white. sun = a light tan from the same brown family, for highlights on dark green.
-        // brand is kept as an alias of the green so older classes (links, focus rings) stay on-palette.
-        // All text/background pairings used on the site meet WCAG AA contrast.
-        forest: { 50: '#f1f6f1', 100: '#dde9de', 200: '#bdd5bf', 300: '#93b996', 400: '#679a6b', 500: '#4a7f4f', 600: '#3b6c40', 700: '#315d34', 800: '#294d2c', 900: '#223f25', 950: '#112213' },
-        brand: { 50: '#eef5ef', 100: '#dbe9dc', 200: '#b9d4bb', 400: '#5e9463', 500: '#3f7444', 600: '#315d34', 700: '#284c2b' },
-        coast: { 50: '#faf4ee', 100: '#f1e3d3', 500: '#9a6535', 600: '#815229', 700: '#6a4322' },
-        sun: { 100: '#f3e7d8', 400: '#d2a675', 500: '#a8743f' },
-        ink: { 500: '#815229', 700: '#315d34', 900: '#000000' },
-        paper: { DEFAULT: '#f4f3ef', 2: '#e9e7e0', 3: '#dcd9cf' },
+        // EcoLive 254 corporate colours: GREEN #315d34, BROWN #815229 and WHITE only (from the Eco-Live newsletter).
+        // Every scale below collapses onto those three, so any class used anywhere stays on-brand:
+        //   #315d34 green: text, headings, buttons, dark bands      #2a502d darker green: hover only
+        //   #815229 brown: labels, quotes, secondary text          #6a4322 darker brown: hover only
+        //   #e8d3bc light brown: highlights on green (dark brown is unreadable on green)
+        //   #f4f7f4 / #e6eee6 / #c9d9ca: faint green tints for panels and borders; #f8f3ee / #efe4d9: faint brown tints
+        // brand and sun are kept as aliases so older class names map onto green and brown.
+        forest: { 50: '#f4f7f4', 100: '#e6eee6', 200: '#c9d9ca', 300: '#c9d9ca', 400: '#315d34', 500: '#315d34', 600: '#315d34', 700: '#315d34', 800: '#2a502d', 900: '#315d34', 950: '#315d34' },
+        brand: { 50: '#f4f7f4', 100: '#e6eee6', 200: '#c9d9ca', 400: '#315d34', 500: '#315d34', 600: '#315d34', 700: '#2a502d' },
+        coast: { 50: '#f8f3ee', 100: '#efe4d9', 500: '#815229', 600: '#815229', 700: '#6a4322' },
+        sun: { 100: '#efe4d9', 400: '#e8d3bc', 500: '#815229' },
+        ink: { 500: '#815229', 700: '#315d34', 900: '#315d34' },
+        paper: { DEFAULT: '#ffffff', 2: '#f4f7f4', 3: '#e6eee6' },
       },
       fontFamily: {
         // Newsletter fonts: Canva Sans Bold titles → Open Sans; Etna body → Fredoka (closest free match); Montserrat caps labels

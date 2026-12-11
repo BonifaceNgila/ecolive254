@@ -59,7 +59,7 @@ export function NotFound() {
   return (
     <section className="grid min-h-[70vh] place-items-center px-4 pt-24 text-center">
       <div>
-        <p className="font-display text-9xl text-forest-300">404</p>
+        <p className="font-display text-9xl text-coast-600">404</p>
         <h1 className="mt-4 font-display text-4xl">This path has grown over.</h1>
         <p className="mt-3 text-ink-500">The page you are looking for doesn&apos;t exist or has moved.</p>
         <Link to="/" className="btn-primary mt-8">Back to home</Link>

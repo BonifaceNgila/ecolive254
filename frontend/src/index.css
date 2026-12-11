@@ -48,7 +48,7 @@ html.a11y-noanim *, html.a11y-noanim *::before, html.a11y-noanim *::after {
   .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition focus:outline-none focus-visible:ring-4 disabled:opacity-60; }
   .btn-primary { @apply btn bg-forest-700 text-white hover:bg-forest-800 focus-visible:ring-forest-200; }
-  .btn-sun { @apply btn bg-sun-400 text-forest-950 hover:bg-sun-500 focus-visible:ring-sun-100; }
+  .btn-sun { @apply btn bg-coast-600 text-white hover:bg-coast-700 focus-visible:ring-coast-100; }
   .btn-dark { @apply btn bg-forest-950 text-white hover:bg-forest-900 focus-visible:ring-forest-200; }
   .btn-outline { @apply btn border border-white/60 text-white hover:bg-white hover:text-forest-900; }
   .btn-ghost { @apply btn border border-forest-900/20 text-forest-800 hover:border-forest-700 hover:bg-forest-50; }
@@ -129,7 +129,7 @@ html.a11y-noanim [data-reveal] { opacity: 1 !important; transform: none !importa
 /* Gradient text that slowly shifts */
 @keyframes hue-shift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 .text-gradient {
-  background: linear-gradient(100deg, #315d34, #4a7f4f 30%, #815229 65%, #315d34);
+  background: linear-gradient(100deg, #315d34, #315d34 30%, #815229 65%, #315d34);
   background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: hue-shift 8s ease-in-out infinite;
 }
@@ -169,7 +169,7 @@ html.a11y-noanim .marquee-group[aria-hidden] { display: none; }
 .glow-card { position: relative; }
 .glow-card::before {
   content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
-  background: linear-gradient(135deg, #315d34, #815229, #4a7f4f); opacity: 0; transition: opacity .4s;
+  background: linear-gradient(135deg, #315d34, #815229, #315d34); opacity: 0; transition: opacity .4s;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
 }
 .glow-card:hover::before, .glow-card:focus-visible::before { opacity: 1; }

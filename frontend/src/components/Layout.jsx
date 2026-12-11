@@ -36,7 +36,7 @@ export default function Layout() {
           target="_blank"
           rel="noreferrer"
           aria-label="Chat on WhatsApp"
-          className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-110"
+          className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-forest-700 hover:bg-forest-800 text-white shadow-lg transition hover:scale-110"
         >
           <MessageCircle className="h-7 w-7" />
         </a>

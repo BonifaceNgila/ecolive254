@@ -35,7 +35,7 @@ export function PostCard({ post }) {
         <Img src={post.image || media?.thumb} alt="" icon={Newspaper} className="h-full w-full transition duration-700 group-hover:scale-105" />
         {media && (
           <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-forest-950/80 py-1 pl-1.5 pr-3 text-xs font-bold text-white backdrop-blur">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-sun-400 text-forest-950"><Play className="h-3 w-3 fill-current" aria-hidden="true" /></span>
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-coast-600 text-white"><Play className="h-3 w-3 fill-current" aria-hidden="true" /></span>
             {media.provider === 'PDF' ? 'Document' : media.provider}
           </span>
         )}

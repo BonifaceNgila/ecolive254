@@ -44,7 +44,7 @@ export default function Header() {
               {({ isActive }) => (
                 <>
                   {n.label}
-                  <span className={`absolute -bottom-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-sun-400 transition ${isActive ? 'scale-100' : 'scale-0 group-hover:scale-100'}`} aria-hidden="true" />
+                  <span className={`absolute -bottom-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-coast-600 transition ${isActive ? 'scale-100' : 'scale-0 group-hover:scale-100'}`} aria-hidden="true" />
                 </>
               )}
             </NavLink>

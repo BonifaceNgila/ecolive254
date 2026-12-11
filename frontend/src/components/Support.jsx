@@ -90,7 +90,7 @@ export function NewsletterForm() {
       <div className="flex gap-2">
         <input id="newsletter-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com"
           className="min-w-0 flex-1 rounded-full border border-white/15 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-sun-400 focus:outline-none" />
-        <button className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-600 text-white transition hover:bg-brand-500 disabled:opacity-60" disabled={state.status === 'sending'} aria-label="Subscribe">
+        <button className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-coast-600 text-white transition hover:bg-coast-700 disabled:opacity-60" disabled={state.status === 'sending'} aria-label="Subscribe">
           <Send className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>

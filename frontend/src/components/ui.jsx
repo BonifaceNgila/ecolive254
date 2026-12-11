@@ -60,7 +60,7 @@ export function SectionHeading({ eyebrow, num, title, accent, text, center = fal
         </p>
       )}
       <h2 className={`display-lg mt-4 ${light ? '!text-white' : ''}`}>
-        {title}{accent && <> <span className={`accent ${light ? '!text-forest-300' : ''}`}>{accent}</span></>}
+        {title}{accent && <> <span className={`accent ${light ? '!text-sun-400' : ''}`}>{accent}</span></>}
       </h2>
       {text && <p className={`mt-5 text-lg leading-relaxed ${light ? 'text-white/75' : 'text-ink-500'}`}>{text}</p>}
     </div>
@@ -83,7 +83,7 @@ export function PageHero({ title, text, eyebrow, image }) {
         {image && (
           <div className="fade-up relative hidden lg:block" style={{ '--d': '150ms' }}>
             <img src={image} alt="" className="leaf aspect-[4/3] w-full object-cover shadow-xl" />
-            <span className="absolute -bottom-4 -left-4 h-16 w-16 rounded-full bg-sun-400" aria-hidden="true" />
+            <span className="absolute -bottom-4 -left-4 h-16 w-16 rounded-full bg-coast-600" aria-hidden="true" />
           </div>
         )}
       </div>

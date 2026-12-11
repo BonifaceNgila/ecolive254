@@ -44,7 +44,7 @@ export default function About() {
           <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {S2S.map((s, i) => (
               <li key={s.label} data-reveal="up" style={{ '--d': `${i * 100}ms` }} className="relative flex items-center gap-4 rounded-full border border-white/15 px-5 py-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sun-400 text-forest-950"><s.icon className="h-5 w-5" aria-hidden="true" /></span>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-coast-600 text-white"><s.icon className="h-5 w-5" aria-hidden="true" /></span>
                 <span><span className="block font-display text-sm text-white/50">0{i + 1}</span><span className="font-semibold">{s.label}</span></span>
               </li>
             ))}

@@ -17,7 +17,7 @@ export default function Footer() {
       {/* Call to action band */}
       <div className="container-x relative border-b border-white/10 py-16 lg:py-20">
         <div className="grid items-end gap-8 lg:grid-cols-[1.4fr_1fr]">
-          <h2 className="display-lg !text-white">The rains are here, <span className="accent !text-forest-300">and so is our responsibility.</span></h2>
+          <h2 className="display-lg !text-white">The rains are here, <span className="accent !text-sun-400">and so is our responsibility.</span></h2>
           <div className="flex flex-wrap gap-3 lg:justify-end">
             <Link to="/get-involved" className="btn-sun group">Plant with us <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link>
             <Link to="/contact" className="btn-outline">Talk to us</Link>

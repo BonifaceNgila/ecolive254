@@ -82,7 +82,7 @@ export default function Home() {
           <div className="mt-16 grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
             <div className="relative" data-reveal="left">
               <Img src={about.image} alt="EcoLive 254 meeting with community members" icon={Users} className="leaf aspect-[5/4] w-full shadow-xl" />
-              <span className="absolute -right-5 -top-5 hidden h-24 w-24 place-items-center rounded-full bg-sun-400 text-center font-display text-sm font-semibold leading-tight text-forest-950 sm:grid">Source<br />to sea</span>
+              <span className="absolute -right-5 -top-5 hidden h-24 w-24 place-items-center rounded-full bg-coast-600 text-center font-display text-sm font-semibold leading-tight text-white sm:grid">Source<br />to sea</span>
             </div>
             <div data-reveal="right">
               <dl className="divide-y divide-forest-900/10 border-y border-forest-900/10">
@@ -254,7 +254,7 @@ function CampaignSection({ campaign: c }) {
         {c.image && (
           <div className="relative lg:sticky lg:top-28" data-reveal="left">
             <img src={c.image} alt={c.image_alt || ''} loading="lazy" className="leaf aspect-[4/5] w-full object-cover shadow-2xl" />
-            {c.hashtag && <span className="absolute -bottom-6 right-8 rounded-full bg-sun-400 px-5 py-3 font-display text-lg font-semibold text-forest-950 shadow-xl">{c.hashtag}</span>}
+            {c.hashtag && <span className="absolute -bottom-6 right-8 rounded-full bg-coast-600 px-5 py-3 font-display text-lg font-semibold text-white shadow-xl">{c.hashtag}</span>}
           </div>
         )}
         <div data-reveal="right">
@@ -272,7 +272,7 @@ function CampaignSection({ campaign: c }) {
                       <span className="block font-display text-xl font-semibold text-white">{p.title}</span>
                       <span className="mt-1 block text-white/65">{p.text}</span>
                     </span>
-                    <Icon name={p.icon} className="mt-1 h-6 w-6 text-forest-300 transition group-hover:text-sun-400" aria-hidden="true" />
+                    <Icon name={p.icon} className="mt-1 h-6 w-6 text-sun-400 transition group-hover:text-white" aria-hidden="true" />
                   </li>
                 ))}
               </ol>

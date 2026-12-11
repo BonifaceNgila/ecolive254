@@ -57,7 +57,7 @@ export default function GetInvolved() {
           <div className="max-w-2xl">
             <p className="flex items-center gap-4">
               <span className="font-display text-5xl text-sun-400">03</span>
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-sun-400 text-forest-950"><Sprout className="h-5 w-5" aria-hidden="true" /></span>
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-coast-600 text-white"><Sprout className="h-5 w-5" aria-hidden="true" /></span>
             </p>
             <h2 className="display-lg mt-5 !text-white">Support the work</h2>
             <p className="mt-5 text-lg leading-relaxed text-white/75">{involve.donate_text}</p>
