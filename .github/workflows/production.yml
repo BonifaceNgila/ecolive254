@@ -1,0 +1,54 @@
+# Builds the website on every push to main and publishes the ready-to-run app to the
+# "production" branch. hosting.com's cPanel (Git Version Control) clones that branch, and
+# Setup Node.js App runs it with app.cjs as the startup file. See DEPLOY-HOSTING-COM.md.
+name: Build production branch
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: production-branch
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build the app folder (deploy/ecolive-app)
+        run: node scripts/package.js
+
+      - name: Publish to the production branch
+        env:
+          REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          set -e
+          # Keep the branch's history so cPanel's "Update from Remote" (a plain git pull) always works.
+          if git clone -q --depth 1 --branch production "$REPO_URL" publish; then
+            echo "Updating the existing production branch"
+          else
+            mkdir publish && git -C publish init -q -b production && git -C publish remote add origin "$REPO_URL"
+          fi
+          rsync -a --delete --exclude .git deploy/ecolive-app/ publish/
+          rm -f publish/ecolive-app.zip
+          printf 'node_modules\n.env\ntmp/\n*.log\n' > publish/.gitignore
+          cd publish
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes to publish"; exit 0; fi
+          git commit -q -m "Build of main@${GITHUB_SHA::7}"
+          git push -q origin production

@@ -1,4 +1,4 @@
-// Builds the website and creates a GoDaddy/cPanel-ready upload: deploy/ecolive-app.zip
+// Builds the website and creates a cPanel-ready upload (hosting.com, GoDaddy): deploy/ecolive-app.zip
 //
 //   npm run package
 //
@@ -30,7 +30,7 @@ for (const item of ['app.cjs', 'package.json', 'package-lock.json', '.env.exampl
   fs.cpSync(path.join(server, item), path.join(app, item), { recursive: true })
 }
 fs.cpSync(path.join(root, 'frontend', 'dist'), path.join(app, 'public'), { recursive: true })
-fs.cpSync(path.join(root, 'DEPLOY-GODADDY.md'), path.join(app, 'DEPLOY-GODADDY.md'))
+for (const doc of ['DEPLOY-HOSTING-COM.md', 'DEPLOY-GODADDY.md']) fs.cpSync(path.join(root, doc), path.join(app, doc))
 
 // Production settings: server/.env.production becomes ecolive-app/.env
 const prodEnv = path.join(server, '.env.production')
@@ -55,4 +55,4 @@ for (const cmd of attempts) {
   try { execSync(cmd, { stdio: 'inherit', shell: true }); if (fs.existsSync(zip)) break } catch { /* try next */ }
 }
 if (!fs.existsSync(zip)) console.warn('Could not create a zip automatically. Zip the folder deploy/ecolive-app yourself.')
-if (fs.existsSync(zip)) console.log(`\nDone: ${path.relative(root, zip)} (${(fs.statSync(zip).size / 1048576).toFixed(1)} MB)\nNext: follow DEPLOY-GODADDY.md\n`)
+if (fs.existsSync(zip)) console.log(`\nDone: ${path.relative(root, zip)} (${(fs.statSync(zip).size / 1048576).toFixed(1)} MB)\nNext: follow DEPLOY-HOSTING-COM.md (or DEPLOY-GODADDY.md)\n`)
