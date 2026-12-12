@@ -12,6 +12,12 @@ Every push to `main` on https://github.com/BonifaceNgila/ecolive254 runs the **B
 
 Before you start, check that the action has run at least once. On GitHub, open **Actions**: the latest **Build production branch** run should be green, and the branch list should show `production`. To run it by hand, open **Actions → Build production branch → Run workflow**.
 
+**If GitHub Actions isn't available** (for example the run says *"account is locked due to a billing issue"*), build and push the branch from your computer instead:
+
+```bash
+npm run publish-production
+```
+
 ## 2. Create the MySQL database (cPanel → Databases → MySQL® Databases)
 
 1. **Create New Database**, e.g. `ecolive`. cPanel adds your account prefix, so the name becomes something like `abc123_ecolive`.
@@ -87,7 +93,7 @@ The first start creates any missing tables and runs pending **migrations** autom
 
 ## Updating the site later
 
-1. Push your changes to `main` on GitHub and wait for the **Build production branch** action to go green, which takes about 2 minutes.
+1. Push your changes to `main` on GitHub and wait for the **Build production branch** action to go green, which takes about 2 minutes. Without Actions, run `npm run publish-production` instead.
 2. cPanel → **Git™ Version Control** → **Manage** → **Pull or Deploy** → **Update from Remote**.
 3. cPanel → **Setup Node.js App** → click **Run NPM Install** (only needed if dependencies changed), then **Restart**.
 

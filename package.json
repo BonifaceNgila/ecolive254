@@ -19,6 +19,7 @@
     "migrate": "npm run migrate --prefix server",
     "import-sqlite": "npm run import-sqlite --prefix server --",
     "export-data": "npm run export-data --prefix server --",
-    "package": "node scripts/package.js"
+    "package": "node scripts/package.js",
+    "publish-production": "node scripts/publish-production.js"
   }
 }
